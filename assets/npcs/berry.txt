@@ -1,0 +1,17 @@
+image=berry.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=item
+effect=form
+form=big
+ai=walk
+speed=45
+score=1000
+props=count,loop
+
+category=items
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_collect=power

@@ -1,0 +1,6 @@
+image=trigger_swim.png
+kind=trigger
+action=swim
+props=tw,th,on_start,on_timer,timer,on_touched,on_killedplayer
+
+category=triggers

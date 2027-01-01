@@ -1,0 +1,6 @@
+image=root_crop.png
+category=items
+kind=prop
+ai=still
+grabbable=1
+props=contains,on_killed,on_touched,on_start

@@ -1,0 +1,21 @@
+image=swing_lift.png
+frame_w=32
+frame_h=8
+frames=2
+fps=4
+w=32
+h=8
+kind=platform
+ai=swing
+length=48
+angle=60
+speed=1.6
+category=objects
+props=speed,length,angle,on_killed,on_touched,on_start
+chain_tile=cave:vine
+chain_spacing=8
+chain_scale=0.5
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+hang_x=0
+hang_y=0

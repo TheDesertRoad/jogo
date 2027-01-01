@@ -1,0 +1,32 @@
+image=spike_ball.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=roll
+invincible=1
+stomp=hurt
+size=1.5
+speed=50
+damage=1
+category=objects
+props=hang,length,angle,speed,hang_x,hang_y,speed,size,damage,on_killed,on_touched,on_start
+rotates=1
+length=48
+angle=60
+chain_tile=cave:vine
+chain_spacing=8
+chain_scale=0.5
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+sound_collide=bump
+; particle_death=kill
+particle_destroy=kill
+max_boost=120
+boost_accel=200
+boost_decay=60

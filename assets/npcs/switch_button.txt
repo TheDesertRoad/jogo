@@ -1,0 +1,9 @@
+image=switch_button.png
+kind=switch
+duration=8
+props=duration,on_killed
+category=gadgets
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_activate=stomp
+particle_activate=kill

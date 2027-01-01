@@ -1,0 +1,5 @@
+image=trigger_hide.png
+kind=trigger
+category=triggers
+action=hide
+props=tw,th

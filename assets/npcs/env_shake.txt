@@ -1,0 +1,11 @@
+image=env_shake.png
+kind=trigger
+action=shake
+amplitude=4
+frequency=25
+duration=0.8
+every=0
+tw=1
+th=1
+props=amplitude,frequency,duration,every,once,sound,tw,th,on_start,on_timer,timer,on_touched
+category=effects

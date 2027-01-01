@@ -1,0 +1,56 @@
+image=leash_jaw.png
+
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+
+kind=enemy
+ai=leash
+
+category=enemies
+
+speed=170
+damage=1
+score=200
+
+invincible=1
+stomp=hurt
+
+chain_length=76
+
+notice_range=150
+notice_height=80
+
+windup_time=0.22
+charge_time=0.65
+charge_speed=185
+return_speed=140
+cooldown=0.8
+
+post_width=16
+post_height=28
+
+free_speed=85
+free_jump=155
+
+chain_tile=cave:vine
+chain_spacing=8
+chain_scale=0.5
+
+post_sprite=platform
+
+sound_pounded=break
+particle_pounded=dust
+
+props=speed,damage,chain_length,notice_range,notice_height,windup_time,charge_time,charge_speed,return_speed,cooldown,post_width,post_height,free_speed,free_jump,chain_tile,chain_spacing,chain_scale,post_sprite,sound_pounded,particle_pounded,on_pounded,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill
+free_jump_every=1.1
+charge_lift=25

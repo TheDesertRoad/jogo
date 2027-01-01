@@ -1,0 +1,13 @@
+image=tiny_bean.png
+kind=item
+effect=form
+form=mini
+instant=1
+ai=walk
+speed=50
+score=500
+props=
+category=items
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_collect=power

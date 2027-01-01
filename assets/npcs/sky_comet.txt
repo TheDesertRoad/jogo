@@ -1,0 +1,22 @@
+image=sky_comet.png
+category=enemies
+kind=enemy
+ai=swoop
+stomp=hurt
+every=4
+damage=1
+props=every,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill
+; speed=90
+; range=64
+notice_height=120
+dive_speed=95
+; gravity=150
+dive_duration=1.2

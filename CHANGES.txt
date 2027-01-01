@@ -1,0 +1,24 @@
+NEW / CHANGED EDITOR OPTIONS
+Whomps (big_slab, slab_brute): solid; only the face slam hurts; ground pound its back while down.
+  Tunables: notice, range, windup_time, fall_time, down_time, wake_time, speed.
+twirl_pound: 0 = spin/pound defeat it, 1 = safe bounce, 2 = spin/pound hurts you.
+  It never makes side contact harmless any more.
+POW block: solid. Hit from below, ground pound it, or hit it with a shell. uses, coins.
+trigger_liquid: color "r,g,b", alpha, swim, drag, current_x, current_y, start_level (tiles),
+  enemies, post, post_strength, splash_sound, splash_particle. Hold Up + jump to leap out.
+trigger_goal: style (flag/gate/orb/instant), color, points, time_points, life_top, exit_dir,
+  walk_speed, slide_speed, fireworks, sound, message, start.
+trigger_ambient: range (tiles, 0 = everywhere), volume. Selecting it shows the range.
+trigger_soundfx (new): effect (muffle/thin/radio/echo/reverb/distortion/none), strength,
+  pitch, volume, target (all/music/sfx). Filters/effects need OpenAL EFX support.
+
+2026-12-31 - Follow-up gameplay fixes
+- Fixed camera track nodes being parsed as ordinary path nodes because both use kind=node; camera_track nodes now take priority and are sorted by their order property.
+- Camera triggers now activate on player entry and ease zoom/angle over a configurable transition duration.
+- Moved foreground parallax configuration into background TXT layer sections using foreground=1; removed the separate section/editor selector.
+- Whomp contact damage now uses a repeatable damage cooldown instead of a one-shot latch that could be consumed while the player was invulnerable.
+- Physics-box tiles activated by one trigger now move as a rigid cluster while retaining individual tile artwork; liquid sampling checks centre and corners and preserves tiles from multiple layers.
+- Kicked koopa shells now keep moving through the koopa AI path; red snails retain edge-turning walking behaviour, and shell artwork is bottom-aligned.
+- Weather uses existing tile sprites rather than procedural lines/circles.
+- Added shell_moving and shell_sliding player animation state sections, editable post-processing profile TXT, and frozen-enemy thaw shake / liquid float / ground-pound break behaviour.
+- No new image or sound assets were generated.

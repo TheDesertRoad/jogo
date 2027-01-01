@@ -1,0 +1,14 @@
+angle=270
+speed=35
+density=2
+size=1
+length=0
+color=255,140,50
+alpha=0.9
+sway=8
+shape=circle
+rotation=0
+sprite_scale=1
+fps=6
+
+tile=

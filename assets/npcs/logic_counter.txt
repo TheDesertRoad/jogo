@@ -1,0 +1,6 @@
+image=logic_counter.png
+kind=trigger
+category=triggers
+action=counter
+count=8
+props=count,on_reached

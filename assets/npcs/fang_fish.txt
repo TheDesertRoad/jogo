@@ -1,0 +1,24 @@
+image=fang_fish.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=pursue
+speed=70
+score=200
+damage=1
+size=2.5
+stomp=hurt
+range=220
+invincible=1
+category=enemies
+props=speed,range,size,damage,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

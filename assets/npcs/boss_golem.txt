@@ -1,0 +1,22 @@
+image=boss_golem.png
+category=bosses
+kind=enemy
+ai=boss
+hp=5
+size=2
+speed=18
+jump=230
+every=2.5
+shoot=boss_bolt
+damage=1
+score=5000
+props=hp,speed,jump,every,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+sound_shoot=fire
+; particle_death=kill
+particle_destroy=kill

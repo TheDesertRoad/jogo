@@ -1,0 +1,17 @@
+image=falling_lift.png
+frame_w=32
+frame_h=8
+frames=2
+fps=4
+w=32
+h=8
+kind=platform
+ai=falling
+delay=0.5
+category=objects
+props=delay,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+fall_gravity=500
+max_fall=200
+respawn=0

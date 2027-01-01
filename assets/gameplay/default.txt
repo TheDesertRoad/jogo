@@ -1,0 +1,101 @@
+; gravity_scale multiplies gravity. crouch and reserve_item: 1 on, 0 off
+gravity_scale=1
+crouch=1
+reserve_item=1
+; grab: hold run to carry shells and roots. grab_jump: may jump while carrying
+grab=1
+grab_jump=1
+
+; SMBX-style baseline physics, converted from SMBX's 32px tiles to this game's 16px tiles.
+; Speeds are pixels/second; acceleration, braking and gravity are pixels/second squared.
+walk_speed=90
+run_speed=180
+accel=180
+skid=324
+friction=126
+jump=171
+gravity=720
+gravity_held=720
+max_fall=360
+
+; ---- project-specific moves (1 on, 0 off). *_underwater=1 enables a move in water
+ground_pound=1
+ground_pound_underwater=0
+pound_speed=330
+pound_hover=0.18
+wall_jump=1
+wall_jump_underwater=0
+wall_slide_speed=50
+wall_jump_x=150
+wall_jump_y=245
+triple_jump=1
+triple_jump_underwater=0
+triple_window=0.2
+triple_min_speed=60
+jump2=1.12
+jump3=1.28
+coyote_time=0.09
+jump_buffer=0.12
+
+; SMBX-style jump timing: 20-frame normal hold, 14-frame spin-jump hold.
+jump_hold=0.333333
+spin_jump_hold=0.233333
+spin_duration=0.417
+twirl=1
+twirl_key=a
+twirl_control=1
+twirl_hit_sound=stomp
+twirl_miss_sound=enemy_stomp
+twirl_player_hit_sound=enemy_stomp
+
+; Racoon/leaf-style run-up flight: roughly 35 frames to charge, 320 frames of flight.
+run_meter_time=0.583333
+fly_time=5.333333
+spin_fly_time=2.5
+fly_flap=135
+fly_lift=1800
+leaf_glide_speed=48
+leaf_glide_drag=0.9
+
+; Fire Flower / Ice Flower: held Run fires with a short cooldown and a two-shot limit.
+fire_cooldown=0.5
+
+; Mount settings can override jump, flutter, tongue, speed and abilities.
+
+; Rewards: entity=id or any count=n give=life | coins=10 | score=5000 | star=8 | form=ember | ability=wings | spawn=berry
+[eat_reward_snack]
+entity=grub
+count=3
+give=life
+message=Three grubs: extra life!
+[kill_reward_hunter]
+entity=any
+count=10
+give=coins=10
+[collect_reward_star]
+entity=star_coin
+count=3
+give=life=1
+message=All 3 star coins!
+
+[game]
+lives=3
+coins_per_life=100
+timer_rate=2.5
+first_level=1
+
+; Circular reveal for connected secret-wall clusters.
+secret_radius=54
+secret_reveal_speed=6
+secret_close_speed=3
+
+; Reserve item spawning.
+reserve_drop_speed=35
+reserve_drop_gravity=900
+reserve_drop_max_fall=180
+
+swim_exit_speed=185
+swim_exit_margin=30
+swim_exit_boost=35
+
+mega_landing_shake=3

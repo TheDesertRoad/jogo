@@ -1,0 +1,26 @@
+image=zapper.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=orbit
+speed=28
+score=200
+damage=1
+invincible=1
+stomp=hurt
+radius=0
+spin=2
+light_radius=32
+light_color=255,230,100
+category=enemies
+props=speed,radius,spin,damage,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

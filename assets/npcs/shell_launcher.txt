@@ -1,0 +1,11 @@
+image=shell_launcher.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=spawner
+npc=cannon_shell
+every=2.5
+vx=-90
+category=objects
+props=every,npc,on_killed,on_touched,on_start

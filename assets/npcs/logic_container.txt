@@ -1,0 +1,5 @@
+image=logic_container.png
+kind=trigger
+category=triggers
+action=container
+props=

@@ -1,0 +1,34 @@
+; wave shader for liquid tiles. F5 reloads this file while the game runs.
+; enabled=0 turns the shader off for every tile
+enabled=1
+; apply=surface (top tiles only) or all (deeper tiles also flow and wobble)
+apply=surface
+; wave height in pixels
+intensity=2
+; how fast waves travel (pixels per second) and which way (0=right 90=down 180=left 270=up)
+speed=24
+direction=0
+wavelength=48
+; texture scroll speed, side wobble, snap waves to whole pixels
+flow=6
+distort=0.6
+pixelated=1
+; white line along the surface (pixels tall, 0 = none)
+foam=2
+foam_color=230,250,255
+foam_alpha=0.7
+alpha=1
+
+; per tile overrides: any key above, under [tileset:tile]
+[meadow:lavatop]
+intensity=3
+speed=10
+wavelength=64
+flow=3
+foam_color=255,230,90
+[cave:lavatop]
+intensity=3
+speed=10
+wavelength=64
+flow=3
+foam_color=255,230,90

@@ -1,0 +1,173 @@
+name=testeo
+next=
+rules=default
+time=400
+start=1
+sx=13
+sy=15
+[section]
+music=
+bg=bg_overworld
+width=122
+height=21
+autoscroll=nil
+autoscroll=nil
+y=nil
+free=0
+t 22 11 tileset_quiestion:tile_question
+t 20 14 tileset_overworld:tile_133
+t 21 14 tileset_overworld:tile_134
+t 23 14 tileset_overworld:tile_052
+t 18 15 tileset_overworld:tile_133
+t 19 15 tileset_overworld:tile_134
+t 20 15 tileset_overworld:tile_137
+t 21 15 tileset_overworld:tile_168
+t 16 16 tileset_overworld:tile_211
+t 17 16 tileset_overworld:tile_134
+t 18 16 tileset_overworld:tile_137
+t 19 16 tileset_overworld:tile_168
+t 20 16 tileset_overworld:tile_019
+t 21 16 tileset_overworld:tile_019
+t 23 16 tileset_overworld:tile_130
+t 0 17 tileset_overworld:tile_003
+t 1 17 tileset_overworld:tile_003
+t 2 17 tileset_overworld:tile_003
+t 3 17 tileset_overworld:tile_003
+t 4 17 tileset_overworld:tile_003
+t 5 17 tileset_overworld:tile_003
+t 6 17 tileset_overworld:tile_003
+t 7 17 tileset_overworld:tile_003
+t 11 17 tileset_overworld:tile_003
+t 12 17 tileset_overworld:tile_003
+t 13 17 tileset_overworld:tile_003
+t 14 17 tileset_overworld:tile_003
+t 15 17 tileset_overworld:tile_003
+t 16 17 tileset_overworld:tile_137
+t 17 17 tileset_overworld:tile_168
+t 18 17 tileset_overworld:tile_019
+t 19 17 tileset_overworld:tile_019
+t 20 17 tileset_overworld:tile_019
+t 23 17 tileset_overworld:tile_132
+t 24 17 tileset_overworld:tile_003
+t 25 17 tileset_overworld:tile_003
+t 26 17 tileset_overworld:tile_003
+t 27 17 tileset_overworld:tile_003
+t 28 17 tileset_overworld:tile_003
+t 29 17 tileset_overworld:tile_003
+t 30 17 tileset_overworld:tile_003
+t 31 17 tileset_overworld:tile_003
+t 32 17 tileset_overworld:tile_003
+t 33 17 tileset_overworld:tile_003
+t 34 17 tileset_overworld:tile_003
+t 35 17 tileset_overworld:tile_003
+t 36 17 tileset_overworld:tile_003
+t 37 17 tileset_overworld:tile_003
+t 38 17 tileset_overworld:tile_003
+t 39 17 tileset_overworld:tile_003
+t 0 18 tileset_overworld:tile_019
+t 1 18 tileset_overworld:tile_019
+t 2 18 tileset_overworld:tile_019
+t 3 18 tileset_overworld:tile_019
+t 4 18 tileset_overworld:tile_019
+t 5 18 tileset_overworld:tile_019
+t 6 18 tileset_overworld:tile_019
+t 7 18 tileset_overworld:tile_019
+t 11 18 tileset_overworld:tile_019
+t 12 18 tileset_overworld:tile_019
+t 13 18 tileset_overworld:tile_019
+t 14 18 tileset_overworld:tile_019
+t 15 18 tileset_overworld:tile_019
+t 16 18 tileset_overworld:tile_019
+t 17 18 tileset_overworld:tile_019
+t 18 18 tileset_overworld:tile_019
+t 19 18 tileset_overworld:tile_019
+t 20 18 tileset_overworld:tile_019
+t 23 18 tileset_overworld:tile_019
+t 24 18 tileset_overworld:tile_019
+t 25 18 tileset_overworld:tile_019
+t 26 18 tileset_overworld:tile_019
+t 27 18 tileset_overworld:tile_019
+t 28 18 tileset_overworld:tile_019
+t 29 18 tileset_overworld:tile_019
+t 30 18 tileset_overworld:tile_019
+t 31 18 tileset_overworld:tile_019
+t 32 18 tileset_overworld:tile_019
+t 33 18 tileset_overworld:tile_019
+t 34 18 tileset_overworld:tile_019
+t 35 18 tileset_overworld:tile_019
+t 36 18 tileset_overworld:tile_019
+t 37 18 tileset_overworld:tile_019
+t 38 18 tileset_overworld:tile_019
+t 39 18 tileset_overworld:tile_019
+t 0 19 tileset_overworld:tile_019
+t 1 19 tileset_overworld:tile_019
+t 2 19 tileset_overworld:tile_019
+t 3 19 tileset_overworld:tile_019
+t 4 19 tileset_overworld:tile_019
+t 5 19 tileset_overworld:tile_019
+t 6 19 tileset_overworld:tile_019
+t 7 19 tileset_overworld:tile_019
+t 11 19 tileset_overworld:tile_019
+t 12 19 tileset_overworld:tile_019
+t 13 19 tileset_overworld:tile_019
+t 14 19 tileset_overworld:tile_019
+t 15 19 tileset_overworld:tile_019
+t 16 19 tileset_overworld:tile_019
+t 17 19 tileset_overworld:tile_019
+t 18 19 tileset_overworld:tile_019
+t 19 19 tileset_overworld:tile_019
+t 20 19 tileset_overworld:tile_019
+t 23 19 tileset_overworld:tile_019
+t 24 19 tileset_overworld:tile_019
+t 25 19 tileset_overworld:tile_019
+t 26 19 tileset_overworld:tile_019
+t 27 19 tileset_overworld:tile_019
+t 28 19 tileset_overworld:tile_019
+t 29 19 tileset_overworld:tile_019
+t 30 19 tileset_overworld:tile_019
+t 31 19 tileset_overworld:tile_019
+t 32 19 tileset_overworld:tile_019
+t 33 19 tileset_overworld:tile_019
+t 34 19 tileset_overworld:tile_019
+t 35 19 tileset_overworld:tile_019
+t 36 19 tileset_overworld:tile_019
+t 37 19 tileset_overworld:tile_019
+t 38 19 tileset_overworld:tile_019
+t 39 19 tileset_overworld:tile_019
+t 0 20 tileset_overworld:tile_019
+t 1 20 tileset_overworld:tile_019
+t 2 20 tileset_overworld:tile_019
+t 3 20 tileset_overworld:tile_019
+t 4 20 tileset_overworld:tile_019
+t 5 20 tileset_overworld:tile_019
+t 6 20 tileset_overworld:tile_019
+t 7 20 tileset_overworld:tile_019
+t 11 20 tileset_overworld:tile_019
+t 12 20 tileset_overworld:tile_019
+t 13 20 tileset_overworld:tile_019
+t 14 20 tileset_overworld:tile_019
+t 15 20 tileset_overworld:tile_019
+t 16 20 tileset_overworld:tile_019
+t 17 20 tileset_overworld:tile_019
+t 18 20 tileset_overworld:tile_019
+t 19 20 tileset_overworld:tile_019
+t 20 20 tileset_overworld:tile_019
+t 23 20 tileset_overworld:tile_019
+t 24 20 tileset_overworld:tile_019
+t 25 20 tileset_overworld:tile_019
+t 26 20 tileset_overworld:tile_019
+t 27 20 tileset_overworld:tile_019
+t 28 20 tileset_overworld:tile_019
+t 29 20 tileset_overworld:tile_019
+t 30 20 tileset_overworld:tile_019
+t 31 20 tileset_overworld:tile_019
+t 32 20 tileset_overworld:tile_019
+t 33 20 tileset_overworld:tile_019
+t 34 20 tileset_overworld:tile_019
+t 35 20 tileset_overworld:tile_019
+t 36 20 tileset_overworld:tile_019
+t 37 20 tileset_overworld:tile_019
+t 38 20 tileset_overworld:tile_019
+t 39 20 tileset_overworld:tile_019
+q 368.000 256.000 384.000 272.000 accel=1;alpha=0;axis=free;bounce=0;collision=auto;color=255,190,72;conveyor=0;damage=0;enabled=1;friction=1;ice=0;one_way=1;slope_gravity=1;solid=1;thickness=2;visible=1
+q 256.000 272.000 352.000 224.000 accel=1;alpha=1;axis=free;bounce=0;collision=auto;color=255,190,72;conveyor=0;damage=0;enabled=1;friction=1;ice=0;one_way=1;slope_gravity=1;solid=1;thickness=2;visible=1

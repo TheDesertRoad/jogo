@@ -1,0 +1,30 @@
+image=nipper_jaws.png
+frame_w=16
+frame_h=24
+frames=2
+fps=4
+kind=enemy
+ai=plant
+stomp=hurt
+score=200
+damage=1
+dir=up
+rise=0.6
+stay=1.6
+hide=1.6
+range=28
+length=22
+options_dir=up,down,left,right
+options_shoot=0,1
+props=dir,shoot,rise,stay,hide,range,length,offset,damage,on_killed,on_touched
+category=enemies
+shoot=1
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+sound_shoot=fire
+; particle_death=kill
+particle_destroy=kill

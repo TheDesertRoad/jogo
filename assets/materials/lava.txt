@@ -1,0 +1,4 @@
+liquid=1
+light_radius=44
+light_color=255,110,30
+block_light=0

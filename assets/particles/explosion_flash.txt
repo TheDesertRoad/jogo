@@ -1,0 +1,14 @@
+# Brief center flash. Uses a generated circle primitive; no image asset required.
+shape=circle
+count=1
+life=0.22
+size=28
+size_end=2
+color=255,246,205
+color_end=255,120,35
+alpha=0.95
+alpha_end=0
+add=1
+light_radius=58
+light_color=255,170,95
+light_brightness=0.9

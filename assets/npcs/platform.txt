@@ -1,0 +1,10 @@
+image=platform.png
+frame_w=32
+frame_h=8
+kind=platform
+ai=still
+w=32
+h=8
+props=speed,loop
+
+category=objects

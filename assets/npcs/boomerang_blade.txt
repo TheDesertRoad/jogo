@@ -1,0 +1,22 @@
+image=boomerang_blade.png
+frame_w=8
+frame_h=8
+frames=2
+fps=4
+w=8
+h=8
+kind=hazard
+ai=missile
+damage=1
+life=4
+boomerang=1
+turn_accel=110
+return_speed=160
+gravity=0
+category=enemies
+props=damage,life,boomerang,turn_accel,return_speed,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+particle_destroy_wall=dust
+max_bounces=4
+bounce_speed=140

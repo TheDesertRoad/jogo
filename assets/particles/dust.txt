@@ -1,0 +1,9 @@
+tile=meadow:used
+count=4
+vx=30
+vy=-90
+gravity=300
+life=0.4
+scale=0.3
+spin=8
+fade=1

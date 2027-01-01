@@ -1,0 +1,15 @@
+shape=leaf
+count=1
+vy=22
+vy_random=8
+vx=0
+vx_random=18
+sway=26
+sway_speed=3
+life=4
+life_random=1
+size=4
+color=110,170,70
+color_end=190,140,50
+fade=1
+collide=1

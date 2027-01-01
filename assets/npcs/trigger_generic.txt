@@ -1,0 +1,6 @@
+image=trigger_generic.png
+kind=trigger
+action=generic
+props=once,tw,th,on_activate,on_start,on_timer,timer,on_touched,on_killedplayer
+
+category=triggers

@@ -1,0 +1,13 @@
+image=light_environment.png
+kind=light
+environment=1
+color=55,60,100
+brightness=1
+sun_color=255,240,200
+sun_brightness=0.8
+sun_angle=80
+player_light=40
+start_off=0
+options_start_off=0,1
+props=color,brightness,sun_color,sun_brightness,sun_angle,player_light,start_off
+category=lights

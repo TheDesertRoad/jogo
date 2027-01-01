@@ -1,0 +1,218 @@
+NEW SUPER MARIO BROS. EQUIVALENTS
+All creatures use original names and art. Behaviour is an approximation, not a frame-exact copy.
+
+== ENEMIES (60)
+Amp                          zapper
+Balloon Boo                  puff_wisp
+Big Cheep Cheep              big_fish
+Big Deep Cheep               big_angler
+Big Piranha Plant            nipper_giant
+Big Thwomp                   big_anvil_bell
+Big Whomp                    big_slab
+Blockhopper                  crate_hopper
+Blooper                      squid
+Blooper Baby                 squidlet
+Blooper Nanny                squid_mother
+Bob-omb                      powder_keg
+Bomber Bill                  bomb_shell
+Boo                          shy_wisp
+Boomerang Bro                boomer_hood
+Broozer                      bruiser
+Bullet Bill                  cannonball (from cannon)
+Buzzy Beetle                 clam_bug
+Chain Chomp                  leash_jaw
+Cheep Cheep                  fish
+Cheep Chomp                  gulper
+Climbing Koopa               vine_beetle
+Crowber                      sky_comet
+Deep Cheep                   angler_fry
+Dry Bones                    rattler
+Fire Bro                     cinder_hood
+Fire Piranha Plant           nipper_fire
+Fire Snake                   ember_worm
+Flame Chomp                  flame_jaw
+Goomba                       grub
+Hammer Bro                   mallet_hood
+Kab-omb                      fire_keg
+Koopa Paratroopa             wing_snail
+Koopa Troopa                 snail
+Lakitu                       nimbus_rider
+Lava Bubble                  magma_drop
+Maw-Ray                      reef_eel
+Mega Dry Bones               mega_rattler
+Mega Maw-Ray                 mega_reef_eel
+Mini Goomba                  grub_mite
+Moneybag                     coin_sack
+Paragoomba                   wing_grub
+Piranha Plant                nipper
+Pokey                        stone_totem
+Scuttlebug                   thread_spider
+Skeeter                      pond_skater
+Sledge Bro                   sledge_hood
+Snailicorn                   horn_snail
+Snow Spike                   snow_lobber
+Spike Bass                   spine_bass
+Spike Top                    crawler
+Spiny                        burr
+Spiny Egg                    spike_egg
+Splunkin                     gourd_head
+Squiggler                    ribbon_worm
+Sushi                        fang_fish
+Swoop                        cave_flitter
+Thwomp                       anvil_bell
+Whomp                        slab_brute
+Wiggler                      segment_grub
+
+== BOSSES (10)
+Mega Goomba                  grub_king
+Bowser                       boss_golem
+Bowser Jr.                   boss_rivet
+Cheepskipper                 tide_skipper
+Dry Bowser                   marrow_golem
+Giant Bowser                 colossus_golem
+Lakithunder                  storm_rider
+Monty Tank                   mole_tank
+Mummipokey                   wrapped_totem
+Petey Piranha                bloom_tyrant
+
+== ITEMS (14)
+1-Up Mushroom                heart
+Big Star                     big_star
+Blue Coin                    blue_coin
+Blue Shell                   shell_charm
+Buzzy Shell                  clam_bug (stomp it)
+Coin                         coin
+Fire Flower                  pepper
+Key                          key
+Mega Mushroom                giant_fruit
+Mini Mushroom                tiny_bean
+Red Coin                     red_coin
+Star Coin                    star_coin
+Super Mushroom               berry
+Super Star                   glow
+
+== OBJECTS (56)
+? Block                      block tile
+Barrel                       barrel
+Bill Blaster                 cannon
+Bill Blaster Turret          shell_launcher
+Bowser's Flame               fire_glob
+Brick Block                  brick tile
+Bridge                       ledge tile
+Burner                       burner_jet
+Checkpoint Flag              checkpoint
+Cliff                        ground tiles
+Coin Block                   coin placed on a block tile
+Conveyor Belt                belt tiles
+Donut Block                  donut tile
+Door                         trigger_warp (style=door)
+Empty Block                  used tile
+Fire Bar                     flame_rod
+Fireball                     ember
+Flimsy Lift                  falling_lift
+Floor                        ground tiles
+Giant Spiked Ball            giant_spike_ball
+Goal Pole                    trigger_goal
+Goal Pole (secret)           trigger_goal (level=)
+Green platform               platform
+Hammer                       mallet
+Hidden Block                 hidden tile
+Hidden Coin                  coin behind a fake wall
+Ice                          ice tile
+Ice Block                    ice tile
+Lava                         lava tiles
+Lava tide                    lava_tide
+Lift                         platform
+Moving ? Block               tile_mover
+Pipe Cannon                  pipe_cannon
+Pit                          gap in the ground
+Poison (obstacle)            poison tile
+Pole                         vine tile
+P Switch                     switch_button
+Quicksand                    quicksand tile
+Rotating platform            wheel_lift
+Semisolid Platform           ledge tile
+Snowball                     snowball
+Spike Ball                   spike_ball
+Spike Trap                   spiketrap tile
+Start Space                  player_start
+Swaying platform             swing_lift
+Swing                        swing_lift
+Track                        path_node
+Trampoline                   spring tile
+Unbreakable block            ground tile
+Vine                         vine tile
+Volcanic bomb                fire_glob
+Volcano                      lava_bomb_vent
+Warp Cannon                  pipe_cannon + trigger_warp
+Warp Pipe                    trigger_warp + pipe tiles
+Water                        water tiles
+Water tide                   water_tide
+
+== OBJECTS - ONLY APPROXIMATE (11)
+Banzai Bill Cannon           big_shell_launcher (homing shot, not a giant bullet)
+Floating platform            log_lift (bobs, ignores water)
+Flying ? Block               tile_mover on a path
+Mushroom Platform            ledge tile
+Mushroom Trampoline          spring tile
+Moving Mushroom              platform
+Rolling log                  log_lift (does not roll)
+Rope                         vine tile
+Scale Lift                   weight_lift (single platform, no pair)
+Sinking and Rising Mushrooms log_lift
+Snake Block                  platform on a path (not snake shaped)
+
+== OBJECTS NOT DONE (53)
+! Switch
+? Switch
+Arrow Sign
+Bell-shaped contraption
+Bowser Statue
+Bubble
+Chain-Link
+Cork
+Drawbridge
+Face block (platform)
+Fireworks
+Flip Panel
+Floating barrel
+Gelatin
+Ghost-coaster
+Hard Block (a block you can bump but never break)
+Hinged device
+Hinged panel
+Invisible Flying ? Block
+Jet Pipe
+Lakitu's Cloud (riding it)
+Manhole
+Mega ? Block
+Moving pole
+Obstacle Bubble
+Paddle Platform
+Parachute
+Phantom Hand
+Red Block
+Red Ring
+Red Winged ? Block
+Red-and-yellow block
+Rippling Floor
+Roulette Block
+Seesaw
+Seesaw Shroom
+Shifting wall
+Shiny Block
+Skewer
+Skull switch
+Small pipe
+Snow bank
+Snow-covered tree
+Spiked ? Block
+Spin Block
+Spinner
+Star Coin Sign
+Stretch Shroom
+Swinging vine
+Tilting mushroom
+Tornado
+Whirlpool
+Wobble Rock

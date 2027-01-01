@@ -1,0 +1,15 @@
+image=pow_block.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=switch
+effect=pow
+category=objects
+props=on_killed,on_touched,on_start,uses,coins
+uses=1
+coins=1
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_pow=break
+particle_break=break

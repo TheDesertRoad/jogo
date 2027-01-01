@@ -1,0 +1,18 @@
+image=burr.png
+kind=enemy
+ai=walk
+stomp=hurt
+damage=1
+speed=22
+score=200
+props=speed,on_killed,on_bounce,on_touched,on_start
+
+category=enemies
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

@@ -1,0 +1,21 @@
+[aliases]
+jump=jump
+hurt=lose_hp
+fire=player_fireball
+kick=shell_hit
+stomp=stomp
+break=brick_break
+splash=swim
+swim=swim
+warp=door_enter
+coin=coin_collect
+item=appear_item
+power=player_powerup
+life=extra_life
+clear=goal_pole
+bump=player_hit_block
+wind=wind.spc
+; Unique NPC keys keep character sound assignments independent of player sound aliases.
+slab_brute_impact=bump
+slab_brute_hit=stomp
+die=Player_Down.spc

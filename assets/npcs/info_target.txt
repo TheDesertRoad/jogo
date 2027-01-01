@@ -1,0 +1,7 @@
+image=info_target.png
+kind=trigger
+action=none
+npc=grub
+props=npc,on_start,on_timer,timer,on_touched,on_killedplayer
+
+category=triggers

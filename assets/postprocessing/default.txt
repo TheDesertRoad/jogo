@@ -1,0 +1,12 @@
+enabled=1
+effect=wave
+strength=1
+angle=0
+blur_samples=7
+blur_spacing=0.003
+wave_frequency=30
+wave_speed=4
+wave_amplitude=0.006
+underwater_tint=0.6,0.85,1.15
+pixel_width=256
+pixel_height=240

@@ -1,0 +1,22 @@
+; Shared editor window skin. Use existing game image files only.
+; Sprite paths are optional; leave blank to use the color fallback.
+; Images are stretched to fit their assigned region.
+[colors]
+window=0.16,0.16,0.20
+title=0.20,0.35,0.60
+panel=0.22,0.22,0.27
+field=0.08,0.08,0.11
+header=0.30,0.32,0.42
+button=0.25,0.25,0.32
+button_active=0.75,0.52,0.10
+text=1,1,1
+border=0.48,0.50,0.58
+[sprites]
+window=
+title=
+panel=
+button=
+button_active=
+field=
+header=
+; Example existing art: title=assets/backgrounds/clouds.png

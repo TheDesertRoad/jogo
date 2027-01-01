@@ -1,0 +1,12 @@
+image=light.png
+kind=light
+radius=72
+color=255,205,130
+brightness=1
+flicker=0
+pulse=0
+soft=0.8
+start_off=0
+options_start_off=0,1
+props=radius,color,brightness,flicker,pulse,soft,start_off
+category=lights

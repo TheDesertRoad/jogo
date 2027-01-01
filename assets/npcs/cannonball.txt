@@ -1,0 +1,20 @@
+image=cannonball.png
+frame_w=12
+frame_h=12
+w=12
+h=12
+kind=enemy
+ai=bolt
+speed=80
+damage=1
+score=200
+props=speed,damage
+category=enemies
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

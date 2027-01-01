@@ -1,0 +1,17 @@
+image=big_star.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=item
+effect=finish
+ai=still
+score=8000
+size=2
+light_radius=60
+light_color=255,240,150
+category=items
+props=size,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_clear=clear

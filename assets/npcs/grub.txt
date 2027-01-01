@@ -1,0 +1,38 @@
+image=grub.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=goomba
+speed=28
+beat_period=0
+beat_hop=0
+score=100
+damage=1
+props=on_killed,on_bounce,on_start,on_timer,timer,on_touched,on_killedplayer,speed,ai,damage,beat_period,beat_hop,loop,count
+
+category=enemies
+
+death_fire_particle=npc_ko
+death_fire_sound=fire
+death_fire_spawn=coin
+death_fire_count=2
+
+death_stomp_particle=none
+death_stomp_sound=enemy_stomp
+
+death_shell_particle=npc_ko
+death_shell_sound=kick
+death_shell_spawn=coin
+death_shell_count=1
+
+death_throw_particle=npc_ko
+death_throw_sound=break
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

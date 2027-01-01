@@ -1,0 +1,11 @@
+image=trigger_ambient.png
+kind=trigger
+action=ambient
+sound=coin
+every=3
+props=sound,every,on_start,on_timer,timer,on_touched,on_killedplayer,range,volume,tw,th
+
+category=triggers
+range=0
+volume=1
+options_sound=break,bump,clear,coin,die,fire,hurt,item,jump,kick,life,power,splash,stomp,swim,warp,wind.spc

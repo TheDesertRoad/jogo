@@ -1,0 +1,16 @@
+image=ice_flower.png
+frames=2
+kind=item
+effect=form
+form=ice
+ai=still
+tint=140,200,255
+category=items
+props=on_collected
+
+freeze_shake_time=0.45
+freeze_shake=1.5
+freeze_float_speed=2.5
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_collect=power

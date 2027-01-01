@@ -1,0 +1,11 @@
+image=trigger_goal.png
+kind=trigger
+action=goal
+
+category=triggers
+
+walk=4
+pose=1.5
+props=walk,pose,level,th,on_end,style,color,points,time_points,life_top,exit_dir,walk_speed,slide_speed,fireworks,sound,message,start
+options_style=flag,gate,orb,instant
+options_exit_dir=right,left

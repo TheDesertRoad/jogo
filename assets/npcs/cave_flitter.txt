@@ -1,0 +1,47 @@
+image=cave_flitter.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+
+kind=enemy
+ai=swoop
+category=enemies
+
+speed=90
+return_speed=110
+dive_speed=95
+gravity=150
+dive_duration=1.2
+range=64
+notice_height=120
+
+damage=1
+score=200
+stomp=kill
+
+perch_frame=1
+perch_frames=1
+perch_fps=3
+
+dive_frame=2
+dive_frames=1
+dive_fps=8
+
+return_frame=1
+return_frames=1
+return_fps=5
+
+sound_hang=
+sound_fly=
+sound_return=
+
+props=speed,return_speed,dive_speed,gravity,dive_duration,range,notice_height,damage,perch_image,perch_frame,perch_frames,perch_fps,dive_image,dive_frame,dive_frames,dive_fps,return_image,return_frame,return_frames,return_fps,sound_hang,sound_fly,sound_return,on_perch,on_dive,on_return,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

@@ -1,0 +1,12 @@
+image=trigger_post.png
+kind=trigger
+category=triggers
+action=soundfx
+effect=muffle
+strength=0.8
+pitch=1
+volume=1
+target=all
+props=effect,strength,pitch,volume,target,tw,th
+options_effect=muffle,thin,radio,echo,reverb,distortion,none
+options_target=all,music,sfx

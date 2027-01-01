@@ -1,0 +1,7 @@
+image=trigger_autopilot.png
+kind=trigger
+action=autopilot
+script=right:2,jump:0.2,right:1
+props=script,once,tw,th,on_activate,on_start,on_timer,timer,on_touched,on_killedplayer
+
+category=triggers

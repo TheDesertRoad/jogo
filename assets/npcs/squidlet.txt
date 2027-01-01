@@ -1,0 +1,24 @@
+image=squidlet.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=burst
+speed=45
+score=100
+damage=1
+size=0.6
+jump=60
+every=0.9
+stomp=hurt
+category=enemies
+props=speed,every,jump,size,damage,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

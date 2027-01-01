@@ -1,0 +1,13 @@
+image=star_coin.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=item
+effect=collect
+ai=still
+score=4000
+light_radius=30
+light_color=255,220,100
+category=items
+props=on_killed,on_touched,on_start

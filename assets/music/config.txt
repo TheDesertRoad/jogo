@@ -1,0 +1,5 @@
+; name=file. Levels, inputs and events can use the name on the left.
+[aliases]
+Overworld=Overworld.spc
+Underground=Underworld.spc
+Starman=Starman.spc

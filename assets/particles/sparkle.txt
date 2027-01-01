@@ -1,0 +1,12 @@
+shape=pixel
+count=4
+vx=20
+vy=-30
+vy_random=30
+gravity=60
+life=0.6
+size=2
+size_end=1
+color=255,250,180
+add=1
+fade=1

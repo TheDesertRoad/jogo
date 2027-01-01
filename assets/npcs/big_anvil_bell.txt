@@ -1,0 +1,17 @@
+image=anvil_bell.png
+kind=enemy
+ai=crush
+stomp=hurt
+damage=1
+props=on_killed,on_bounce,on_touched,on_start
+
+category=enemies
+size=2
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

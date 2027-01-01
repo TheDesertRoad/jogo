@@ -1,0 +1,23 @@
+image=fish.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=swim
+speed=30
+wave=10
+stomp=hurt
+score=200
+damage=1
+props=on_killed,on_bounce,on_start,on_timer,timer,on_touched,on_killedplayer,speed,ai,damage,loop,count
+
+category=enemies
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

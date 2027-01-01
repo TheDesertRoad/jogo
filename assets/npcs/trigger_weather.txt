@@ -1,0 +1,13 @@
+image=trigger_weather.png
+kind=trigger
+action=weather
+type=rain
+tw=10
+th=8
+start_off=0
+collide=0
+options_type=rain,snow,leaves,embers,ash,bubbles,wind
+options_collide=0,1
+options_start_off=0,1
+props=type,angle,speed,density,size,length,color,alpha,sway,collide,tile,shape,rotation,sprite_scale,fps,tw,th,start_off,on_start,on_touched,on_killedplayer
+category=effects

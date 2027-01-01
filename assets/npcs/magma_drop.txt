@@ -1,0 +1,17 @@
+image=magma_drop.png
+kind=enemy
+ai=leap
+stomp=hurt
+damage=1
+jump=280
+props=jump,on_killed,on_bounce,on_touched,on_start
+
+category=enemies
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

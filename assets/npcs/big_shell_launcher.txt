@@ -1,0 +1,10 @@
+image=big_shell_launcher.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=spawner
+npc=bomb_shell
+every=5
+category=objects
+props=every,npc,on_killed,on_touched,on_start

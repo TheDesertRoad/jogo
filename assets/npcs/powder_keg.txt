@@ -1,0 +1,27 @@
+image=powder_keg.png
+frames=2
+fps=6
+kind=enemy
+ai=keg
+speed=24
+fuse=3
+radius=36
+damage=1
+score=200
+lit=0
+options_lit=0,1
+props=speed,fuse,radius,lit,damage,shake,explosion_particles,on_lit,on_explode
+explosion_particles=explosion_flash,explosion_sparks,explosion_smoke
+category=enemies
+rotates=1
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+sound_lit=stomp
+sound_explode=break
+; particle_death=kill
+particle_destroy=kill
+; particle_explosion=explosion_flash,explosion_sparks,explosion_smoke

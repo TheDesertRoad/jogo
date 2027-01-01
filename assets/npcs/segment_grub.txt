@@ -1,0 +1,27 @@
+image=segment_grub.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=wiggle
+speed=20
+score=200
+damage=1
+segments=42
+stomp=anger
+fireproof=1
+category=enemies
+segment_sprites=barrel
+angry_segment_sprites=segment_grub@2,segment_grub@1,segment_grub@2,segment_grub@1
+props=speed,segments,damage,angry_speed,angry_tint,segment_sprites,angry_segment_sprites,on_killed,on_touched,on_start
+angry_speed=65
+angry_tint=255,70,60
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

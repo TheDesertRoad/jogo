@@ -1,0 +1,19 @@
+image=shy_wisp.png
+kind=enemy
+ai=boo
+speed=28
+stomp=hurt
+damage=1
+score=400
+fireproof=1
+props=speed,damage,on_killed,on_bounce,on_start,on_timer,timer,on_touched,on_killedplayer
+
+category=enemies
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

@@ -1,0 +1,10 @@
+image=trigger_warp.png
+frame_w=16
+frame_h=16
+kind=trigger
+action=warp
+key=down
+style=down
+props=style,on_warp,on_start,on_timer,timer,on_touched,on_killedplayer,target,key,exit,tw,th
+
+category=triggers

@@ -1,0 +1,6 @@
+image=path_node.png
+frame_w=16
+frame_h=16
+kind=node
+
+category=objects

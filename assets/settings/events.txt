@@ -1,0 +1,89 @@
+; Default sound and particle for every game event. Sounds: a file name in assets/sounds
+; without extension, an alias, or none. Particles: names from assets/particles (comma list) or none.
+; Override per NPC / tile TXT or per placed object with the same key (sound_stomp=..., particle_break=...).
+
+sound_jump=jump
+sound_hurt=hurt
+sound_coin=coin
+sound_life=life
+sound_stomp=stomp
+sound_pow=break
+sound_explode=break
+sound_hit=stomp
+sound_activate=stomp
+sound_clear=clear
+; Collect events use the specific sound_collect_* keys below (life, checkpoint, star, key, reserve, power).
+; Adding an uncommented sound_collect= line would override all of those via the collect fallback.
+; sound_collect=
+sound_collect_life=life
+sound_collect_checkpoint=item
+sound_collect_star=power
+sound_collect_key=item
+sound_collect_reserve=item
+sound_collect_power=power
+sound_reveal=item
+sound_item_out=item
+sound_bump=bump
+sound_break=break
+sound_freeze=item
+sound_goal_grab=item
+sound_goal_pose=power
+sound_firework=break
+sound_tally=coin
+sound_unlock=item
+sound_warp_locked=item
+sound_shoot=fire
+sound_kick=kick
+sound_lit=stomp
+sound_launch=fire
+sound_throw=kick
+sound_attack=fire
+; sound_collide is the generic wall-bounce sound (none keeps bounces silent; NPCs can still set sound_collide).
+; Thrown-object shatters and rolling impacts use sound_impact below.
+sound_collide=none
+sound_impact=bump
+sound_recover=item
+sound_reserve=item
+sound_fire=fire
+sound_mount=item
+sound_spit=kick
+sound_tongue=kick
+sound_mount_fire=fire
+sound_swallow=item
+sound_reward=power
+sound_physics_activate=break
+sound_splash=splash
+sound_death=kick
+sound_pounded=break
+sound_touch=none
+sound_perch=none
+sound_fly=none
+sound_return=none
+
+particle_death=kill
+particle_death_ko=npc_ko
+particle_explosion=explosion_flash,explosion_sparks,explosion_smoke
+particle_hit=dust
+particle_pow=break
+particle_break=break
+particle_activate=kill
+particle_loot=loot
+particle_bump=none
+particle_water_kill=kill
+particle_goal_pose=loot
+particle_firework=explosion_flash,explosion_sparks
+particle_physics_activate=dust
+particle_splash=splash
+particle_input=kill
+particle_destroy=kill
+particle_impact=dust
+particle_destroy_wall=dust
+particle_swallow=loot
+particle_mega_landing=dust
+particle_pounded=dust
+particle_burn=fire
+particle_inhale=boo_inhale
+particle_exhale=boo_exhale
+
+; Level/pickup music by name (see assets/music/config.txt)
+music_star=Starman

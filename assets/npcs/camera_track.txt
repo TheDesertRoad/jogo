@@ -1,0 +1,5 @@
+image=camera_track.png
+kind=node
+camtrack=1
+category=objects
+props=speed,wait,order

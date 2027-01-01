@@ -1,0 +1,9 @@
+image=trigger_music.png
+frame_w=16
+frame_h=16
+kind=trigger
+action=music
+music=cave
+props=music,tw,th
+
+category=triggers

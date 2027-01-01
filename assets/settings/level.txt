@@ -1,0 +1,20 @@
+; Default values for new levels and new sections in the level editor.
+; Also supplies fields omitted from older level TXT files.
+; Path is set by [files] level_defaults in assets/config.txt; F5 reloads it.
+name=New level
+next=
+rules=default
+time=400
+start=1
+sx=2
+sy=11
+
+[section]
+music=Overworld
+bg=bg_overworld
+width=60
+height=15
+autoscroll=0
+autoscroll_y=0
+free=0
+front_parallax=

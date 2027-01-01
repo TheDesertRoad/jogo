@@ -1,0 +1,9 @@
+image=trigger_message.png
+frame_w=16
+frame_h=16
+kind=trigger
+action=message
+text=Hello!
+props=text,tw,th
+
+category=triggers

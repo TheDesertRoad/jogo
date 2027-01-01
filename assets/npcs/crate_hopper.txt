@@ -1,0 +1,22 @@
+image=crate_hopper.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=ambush
+speed=40
+score=200
+damage=1
+range=56
+jump=200
+category=enemies
+props=speed,range,jump,damage,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

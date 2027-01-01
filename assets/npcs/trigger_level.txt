@@ -1,0 +1,8 @@
+image=trigger_level.png
+frame_w=16
+frame_h=16
+kind=trigger
+action=level
+props=start,level,tw,th
+
+category=triggers

@@ -1,0 +1,19 @@
+image=pipe_cannon.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=prop
+ai=launcher
+angle=-60
+power=420
+delay=0.7
+category=objects
+props=angle,power,delay,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+; sound_launch=fire
+control_lock=0.6
+cooldown=1
+shake=3
+shake_time=0.2

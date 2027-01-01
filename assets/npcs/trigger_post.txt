@@ -1,0 +1,10 @@
+image=trigger_post.png
+kind=trigger
+category=triggers
+action=post
+effect=wave
+profile=default
+strength=1
+angle=0
+props=effect,profile,strength,angle,tw,th
+options_effect=blur,wave,underwater,pixel

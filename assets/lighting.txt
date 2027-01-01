@@ -1,0 +1,13 @@
+; F5 reloads this file while the game runs
+enabled=1
+; size of one light pixel in game pixels (1 sharp, 2 chunky, 4 very chunky and fastest)
+pixel=2
+; number of brightness steps and how much they are dithered (0 = hard bands)
+bands=6
+dither=0.35
+; tile shadows (0 turns every shadow off). A light or light_environment may set shadows=0 too
+shadows=1
+sun_shadows=1
+max_lights=32
+; lights given off by objects and tiles (light_radius= light_color= in their txt)
+object_lights=1

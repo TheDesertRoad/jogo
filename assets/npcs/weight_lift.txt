@@ -1,0 +1,16 @@
+image=weight_lift.png
+frame_w=32
+frame_h=8
+frames=2
+fps=4
+w=32
+h=8
+kind=platform
+ai=sink
+length=48
+category=objects
+props=length,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sink_speed=28
+rise_speed=20

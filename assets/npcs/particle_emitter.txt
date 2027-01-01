@@ -1,0 +1,7 @@
+image=emitter.png
+kind=emitter
+effect=smoke
+rate=6
+options_effect=smoke,fire,leaves,sparkle,dust,bubble,splash
+props=effect,rate,light_radius,light_color
+category=effects

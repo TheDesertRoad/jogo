@@ -1,0 +1,16 @@
+Inputs: show hide toggle increment decrement reset setsprite setcolor setstate setwarp set
+Player inputs: form give star setcolor launch freeze
+Outputs: touched collected killed reached (logic_counter) expired (P switch) stepped fall (donut_lift)
+Red coins: each coin on_collected=counter.increment, counter count=8 on_reached=prize.show, prize start_hidden=1
+Blue coins: coins named blue, start_hidden=1; switch on_killed=blue.show and on_expired=blue.hide
+parent=<name> attaches an object to logic_container, logic_rotator or anything else.
+spike balls: hang=1 (length, angle, speed). Editor: press / to search the palette.
+
+trigger_liquid: liquid=water|lava|poison, tw/th size, waves (px), tide (tiles), period, rise (px/s). Input setlevel=<tiles>.
+Mount: jump on to ride; Up+run licks upward; shells stay in the mouth (run spits); twirl key jumps off; runs away when you are hit.
+Editor: Space opens the asset browser; drag the property window by its title.
+
+trigger_liquid: damage, particle + rate, tile=<set:name> used as its picture.
+trigger_hide: covers tiles; punch from below or send it the input "show".
+Layers: , and . in the editor pick layer -3..3 (negative behind). Spike balls: hang=1, place it at the hook; length, hang_x, hang_y.
+Gameplay: twirl_power, twirl_control, secret_radius.

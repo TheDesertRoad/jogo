@@ -1,0 +1,8 @@
+image=boss_bolt.png
+category=enemies
+kind=hazard
+ai=bolt
+speed=90
+w=10
+h=8
+props=on_killed,on_touched,on_start

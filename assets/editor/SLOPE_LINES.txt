@@ -1,0 +1,83 @@
+UNIFIED LINE COLLISION SYSTEM
+=============================
+
+All custom slopes, roofs/ceilings and straight wall collisions now use the same
+pixel-based line records. No special slope or roof tile IDs are required. The
+editor stores these records in the level TXT file, not in the tileset.
+
+EDITOR WORKFLOW
+---------------
+1. Choose the Line tool in the level editor toolbar (or press 7).
+2. Click and drag to place the endpoints. Points snap to the editor grid.
+3. Hold Shift while drawing to lock the line to the nearest horizontal or
+   vertical axis. A vertical line defaults to wall collision; other lines
+   default to automatic mode (floor for horizontal/angled lines).
+4. Select a line to open the floating Collision Line Properties window. The
+   window can be moved and resized, and the level remains editable outside it.
+5. Drag an endpoint to reshape the line, or drag the middle to move the whole
+   segment. Use the Axis lock property to keep it horizontal (X) or vertical
+   (Y). Delete removes the selected line.
+
+COLLISION MODES
+---------------
+auto       Horizontal/angled lines collide as floors; vertical lines collide
+           as walls.
+floor      Collides with characters landing on the line from above.
+roof       Collides with characters hitting the line from below (ceiling).
+wall       A vertical line blocks movement along the X axis. Selecting wall
+           mode in the properties window locks the line to the Y axis.
+both       A horizontal/angled line collides as both a floor and a roof.
+           Choosing floor/roof/both while a line is vertical makes it horizontal.
+all        Combines floor, roof and vertical-wall collision behavior.
+
+X/Y AXIS COLLISIONS
+-------------------
+A horizontal segment (parallel to the X axis) is evaluated as a floor and/or
+roof, depending on Collision mode. A vertical segment (parallel to the Y axis)
+blocks left/right movement when its Collision mode is auto, wall or all. A
+zero-length segment is rejected. Diagonal segments work as floor or roof
+surfaces.
+
+LEVEL TXT FORMAT
+----------------
+q x1 y1 x2 y2 key=value;key=value
+
+Coordinates are pixels relative to the section's top-left. Both horizontal and
+vertical lines are supported. Example ceiling and wall records:
+
+q 128 80 192 96 collision=roof;solid=1;enabled=1;visible=1
+q 224 48 224 112 collision=wall;solid=1;enabled=1;visible=1
+
+BEHAVIOR PROPERTIES
+-------------------
+collision      Collision mode: auto, floor, roof, wall, both or all.
+axis           Drawing/edit lock: free, x (horizontal) or y (vertical).
+solid          1 enables physical collision; 0 disables collision.
+enabled        1 activates the line; 0 disables it without deleting it.
+one_way        Floor line behavior: 1 collides from above only; 0 also blocks
+               from underneath. Roof mode always blocks upward movement.
+conveyor       Ground movement speed in pixels/second; positive moves right.
+friction       Player ground friction multiplier. Values below 1 are slippery.
+accel          Player ground acceleration/grip multiplier. Values below 1
+               reduce traction.
+ice            Convenience flag that supplies 0.18 friction and 0.72 accel
+               when those values still have their defaults.
+damage         Contact damage when landing on, hitting or touching a line.
+bounce         Upward launch force when the line is struck as a floor or roof.
+slope_gravity  1 enables downhill response on floor slopes; 0 disables it.
+visible        1 draws the line during gameplay; 0 hides the visual.
+thickness      Visual thickness, clamped to 1-6 pixels.
+color          RGB channels, e.g. 180,130,255.
+alpha          Visual opacity from 0 to 1.
+
+Lines are included in normal save/load, undo/redo, section resizing and
+rectangular copy/paste when both endpoints are inside the copied region. The
+editor always draws collision lines so hidden lines remain selectable.
+
+MIGRATION
+---------
+The old roof_left and roof_right tile definitions and their roof material
+files have been removed. Their existing placements in level 3 were converted
+to roof-mode line records. Previously converted floor slopes remain line
+records. The now-unreferenced roof tile PNGs were removed along with their definitions;
+no new tiles or images were created.

@@ -1,0 +1,7 @@
+behavior=npc_ko
+
+rise_time=1
+rise_speed=100
+fall_speed=180
+
+alpha=1

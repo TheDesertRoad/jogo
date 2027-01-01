@@ -1,0 +1,14 @@
+shape=circle
+count=3
+color=225,245,255
+color_end=155,210,255
+life=0.42
+life_random=0.1
+speed=12
+speed_random=4
+radial=1
+size=4
+size_end=1
+alpha=0.9
+alpha_end=0
+fade=1

@@ -1,0 +1,11 @@
+image=shell_charm.png
+kind=item
+effect=form
+form=shell
+small_item=berry
+ai=still
+props=
+category=items
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_collect=power

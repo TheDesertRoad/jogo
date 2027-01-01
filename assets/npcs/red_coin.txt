@@ -1,0 +1,15 @@
+image=red_coin.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=item
+effect=coin
+ai=still
+score=100
+category=items
+props=on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_coin=coin
+; sound_touch=none

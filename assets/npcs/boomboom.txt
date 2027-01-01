@@ -1,0 +1,45 @@
+image=boss_golem.png
+frame_w=16
+frame_h=16
+frames=1
+fps=6
+
+kind=enemy
+category=bosses
+ai=boom_boom
+
+w=16
+h=16
+size=2
+
+hp=4
+damage=1
+score=4000
+
+speed=32
+guard_time=1.5
+
+windup_time=0.35
+
+jump=260
+charge_speed=105
+
+stunned_time=1.15
+
+impact_shake=4
+impact_shake_time=0.3
+impact_sound=bump
+impact_particle=dust
+
+props=hp,damage,speed,guard_time,windup_time,jump,charge_speed,stunned_time,impact_shake,impact_shake_time,impact_sound,impact_particle,on_touched,on_killed,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+sound_hit=stomp
+; particle_death=kill
+particle_destroy=kill
+; particle_impact=dust
+; particle_hit=dust

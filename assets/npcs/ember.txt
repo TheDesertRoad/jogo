@@ -1,0 +1,15 @@
+image=ember.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=shot
+element=fire
+ai=shot
+speed=150
+w=8
+h=8
+
+category=objects
+light_radius=40
+light_color=255,150,60

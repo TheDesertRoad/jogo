@@ -1,0 +1,7 @@
+image=flame_rod.png
+category=enemies
+kind=rod
+length=4
+spin=2
+w=14
+props=length,spin,on_killed,on_touched,on_start

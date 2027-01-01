@@ -1,0 +1,14 @@
+image=checkpoint.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=item
+ai=still
+effect=checkpoint
+props=count,loop
+
+category=items
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_collect=item

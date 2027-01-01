@@ -1,0 +1,9 @@
+image=trigger_scroll.png
+frame_w=16
+frame_h=16
+kind=trigger
+action=scroll
+speed=30
+props=speed,tw,th
+
+category=triggers

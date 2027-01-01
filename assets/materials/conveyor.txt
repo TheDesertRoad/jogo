@@ -1,0 +1,2 @@
+solid=1
+conveyor=40

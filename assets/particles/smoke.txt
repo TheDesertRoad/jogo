@@ -1,0 +1,15 @@
+shape=circle
+count=1
+vy=-22
+vy_random=6
+vx_random=6
+drag=0.3
+sway=8
+life=1.6
+life_random=0.4
+size=3
+size_end=10
+color=120,120,130
+color_end=70,70,80
+alpha=0.7
+alpha_end=0

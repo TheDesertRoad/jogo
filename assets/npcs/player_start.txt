@@ -1,0 +1,5 @@
+image=player_start.png
+kind=start
+props=
+
+category=objects

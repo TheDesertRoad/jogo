@@ -1,0 +1,12 @@
+image=trigger_wind.png
+kind=trigger
+action=wind
+
+force=40
+delay=3
+duration=1.5
+
+inputs=start,stop,setforce,setdelay,setduration
+props=force,delay,duration,tw,th,on_touched
+
+category=triggers

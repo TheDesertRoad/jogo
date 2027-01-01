@@ -1,0 +1,21 @@
+image=giant_fruit.png
+
+kind=item
+category=items
+
+effect=form
+form=mega
+
+ai=hop
+speed=40
+jump=180
+
+score=1000
+
+; Allow the giant power-up to enter the reserve slot.
+instant=0
+
+props=
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_collect=power

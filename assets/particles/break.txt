@@ -1,0 +1,9 @@
+tile=meadow:brick
+count=4
+vx=60
+vy=-200
+gravity=700
+life=0.8
+scale=0.5
+spin=8
+fade=1

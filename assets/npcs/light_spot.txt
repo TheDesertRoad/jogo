@@ -1,0 +1,16 @@
+image=light_spot.png
+kind=light
+spot=1
+radius=128
+angle=90
+cone=50
+sweep=0
+sweep_speed=1
+color=255,245,200
+brightness=1
+flicker=0
+soft=0.6
+start_off=0
+options_start_off=0,1
+props=angle,cone,radius,sweep,sweep_speed,color,brightness,flicker,soft,start_off
+category=lights

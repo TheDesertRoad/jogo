@@ -1,0 +1,25 @@
+image=bomb_shell.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=homing
+speed=55
+score=300
+damage=1
+life=7
+radius=30
+category=enemies
+props=speed,radius,damage,explosion_particles,on_killed,on_touched,on_start
+explosion_particles=explosion_flash,explosion_sparks,explosion_smoke
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+sound_explode=break
+; particle_death=kill
+particle_destroy=kill
+; particle_explosion=explosion_flash,explosion_sparks,explosion_smoke

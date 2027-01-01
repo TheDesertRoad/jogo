@@ -1,0 +1,9 @@
+tile=meadow:coin
+count=2
+vx=40
+vy=-160
+gravity=500
+life=0.5
+scale=0.5
+spin=8
+fade=1

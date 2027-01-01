@@ -1,0 +1,13 @@
+image=wheel_lift.png
+frame_w=32
+frame_h=8
+frames=2
+fps=4
+w=32
+h=8
+kind=platform
+ai=rotate
+radius=40
+speed=1.2
+category=objects
+props=speed,radius,on_killed,on_touched,on_start

@@ -1,0 +1,14 @@
+angle=0
+speed=180
+density=1.5
+size=1
+length=10
+color=230,240,255
+alpha=0.5
+sway=2
+shape=line
+rotation=0
+sprite_scale=1
+fps=6
+
+tile=

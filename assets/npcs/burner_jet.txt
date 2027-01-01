@@ -1,0 +1,19 @@
+image=burner_jet.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=prop
+ai=burner
+on_time=1.5
+off_time=2
+light_radius=36
+light_color=255,140,50
+category=objects
+props=on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+particle_burn=fire
+puff_every=0.06
+; height=32
+; damage=1

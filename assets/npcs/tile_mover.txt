@@ -1,0 +1,8 @@
+image=tile_mover.png
+category=objects
+kind=platform
+ai=still
+mover=1
+period=4
+ampx=3
+props=speed,loop,on_killed,on_touched,on_start

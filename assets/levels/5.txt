@@ -1,0 +1,293 @@
+name=Effects Yard
+next=
+rules=default
+time=400
+start=1
+sx=2
+sy=11
+[section]
+music=meadow
+bg=hills
+width=70
+height=15
+autoscroll=0
+free=1
+t 50 5 meadow:ground
+t 51 5 meadow:ground
+t 52 5 meadow:ground
+t 53 5 meadow:ground
+t 54 5 meadow:ground
+t 55 5 meadow:ground
+t 56 5 meadow:ground
+t 57 5 meadow:ground
+t 58 5 meadow:ground
+t 59 5 meadow:ground
+t 60 5 meadow:ground
+t 61 5 meadow:ground
+t 62 5 meadow:ground
+t 63 5 meadow:ground
+t 64 5 meadow:ground
+t 65 5 meadow:ground
+t 66 5 meadow:ground
+t 67 5 meadow:ground
+t 68 5 meadow:ground
+t 69 5 meadow:ground
+t 26 8 meadow:brick
+t 27 8 meadow:brick
+t 28 8 meadow:brick
+t 20 9 meadow:pipe_tl
+t 21 9 meadow:pipe_tr
+t 30 9 meadow:coin
+t 31 9 meadow:coin
+t 32 9 meadow:coin
+t 12 10 meadow:pipe_tl
+t 13 10 meadow:pipe_tr
+t 20 10 meadow:pipe_l
+t 21 10 meadow:pipe_r
+t 12 11 meadow:pipe_l
+t 13 11 meadow:pipe_r
+t 20 11 meadow:pipe_l
+t 21 11 meadow:pipe_r
+t 34 11 meadow:watertop
+t 35 11 meadow:watertop
+t 36 11 meadow:watertop
+t 37 11 meadow:watertop
+t 38 11 meadow:watertop
+t 39 11 meadow:watertop
+t 40 11 meadow:watertop
+t 41 11 meadow:watertop
+t 42 11 meadow:watertop
+t 43 11 meadow:watertop
+t 44 11 meadow:watertop
+t 45 11 meadow:watertop
+t 0 12 meadow:ground
+t 1 12 meadow:ground
+t 2 12 meadow:ground
+t 3 12 meadow:ground
+t 4 12 meadow:ground
+t 5 12 meadow:ground
+t 6 12 meadow:ground
+t 7 12 meadow:ground
+t 8 12 meadow:ground
+t 9 12 meadow:ground
+t 10 12 meadow:ground
+t 11 12 meadow:ground
+t 12 12 meadow:ground
+t 13 12 meadow:ground
+t 14 12 meadow:ground
+t 15 12 meadow:ground
+t 16 12 meadow:ground
+t 17 12 meadow:ground
+t 18 12 meadow:ground
+t 19 12 meadow:ground
+t 20 12 meadow:ground
+t 21 12 meadow:ground
+t 22 12 meadow:ground
+t 23 12 meadow:ground
+t 24 12 meadow:ground
+t 25 12 meadow:ground
+t 26 12 meadow:ground
+t 27 12 meadow:ground
+t 28 12 meadow:ground
+t 29 12 meadow:ground
+t 30 12 meadow:ground
+t 31 12 meadow:ground
+t 32 12 meadow:ground
+t 33 12 meadow:ground
+t 34 12 meadow:water
+t 35 12 meadow:water
+t 36 12 meadow:water
+t 37 12 meadow:water
+t 38 12 meadow:water
+t 39 12 meadow:water
+t 40 12 meadow:water
+t 41 12 meadow:water
+t 42 12 meadow:water
+t 43 12 meadow:water
+t 44 12 meadow:water
+t 45 12 meadow:water
+t 46 12 meadow:ground
+t 47 12 meadow:ground
+t 48 12 meadow:ground
+t 49 12 meadow:ground
+t 50 12 meadow:ground
+t 51 12 meadow:ground
+t 52 12 meadow:ground
+t 53 12 meadow:ground
+t 54 12 meadow:ground
+t 55 12 meadow:ground
+t 56 12 meadow:ground
+t 57 12 meadow:ground
+t 58 12 meadow:ground
+t 59 12 meadow:ground
+t 60 12 meadow:ground
+t 61 12 meadow:ground
+t 62 12 meadow:ground
+t 63 12 meadow:ground
+t 64 12 meadow:ground
+t 65 12 meadow:ground
+t 66 12 meadow:ground
+t 67 12 meadow:ground
+t 68 12 meadow:ground
+t 69 12 meadow:ground
+t 0 13 meadow:ground
+t 1 13 meadow:ground
+t 2 13 meadow:ground
+t 3 13 meadow:ground
+t 4 13 meadow:ground
+t 5 13 meadow:ground
+t 6 13 meadow:ground
+t 7 13 meadow:ground
+t 8 13 meadow:ground
+t 9 13 meadow:ground
+t 10 13 meadow:ground
+t 11 13 meadow:ground
+t 12 13 meadow:ground
+t 13 13 meadow:ground
+t 14 13 meadow:ground
+t 15 13 meadow:ground
+t 16 13 meadow:ground
+t 17 13 meadow:ground
+t 18 13 meadow:ground
+t 19 13 meadow:ground
+t 20 13 meadow:ground
+t 21 13 meadow:ground
+t 22 13 meadow:ground
+t 23 13 meadow:ground
+t 24 13 meadow:ground
+t 25 13 meadow:ground
+t 26 13 meadow:ground
+t 27 13 meadow:ground
+t 28 13 meadow:ground
+t 29 13 meadow:ground
+t 30 13 meadow:ground
+t 31 13 meadow:ground
+t 32 13 meadow:ground
+t 33 13 meadow:ground
+t 34 13 meadow:water
+t 35 13 meadow:water
+t 36 13 meadow:water
+t 37 13 meadow:water
+t 38 13 meadow:water
+t 39 13 meadow:water
+t 40 13 meadow:water
+t 41 13 meadow:water
+t 42 13 meadow:water
+t 43 13 meadow:water
+t 44 13 meadow:water
+t 45 13 meadow:water
+t 46 13 meadow:ground
+t 47 13 meadow:ground
+t 48 13 meadow:ground
+t 49 13 meadow:ground
+t 50 13 meadow:ground
+t 51 13 meadow:ground
+t 52 13 meadow:ground
+t 53 13 meadow:ground
+t 54 13 meadow:ground
+t 55 13 meadow:ground
+t 56 13 meadow:ground
+t 57 13 meadow:ground
+t 58 13 meadow:ground
+t 59 13 meadow:ground
+t 60 13 meadow:ground
+t 61 13 meadow:ground
+t 62 13 meadow:ground
+t 63 13 meadow:ground
+t 64 13 meadow:ground
+t 65 13 meadow:ground
+t 66 13 meadow:ground
+t 67 13 meadow:ground
+t 68 13 meadow:ground
+t 69 13 meadow:ground
+t 0 14 meadow:ground
+t 1 14 meadow:ground
+t 2 14 meadow:ground
+t 3 14 meadow:ground
+t 4 14 meadow:ground
+t 5 14 meadow:ground
+t 6 14 meadow:ground
+t 7 14 meadow:ground
+t 8 14 meadow:ground
+t 9 14 meadow:ground
+t 10 14 meadow:ground
+t 11 14 meadow:ground
+t 12 14 meadow:ground
+t 13 14 meadow:ground
+t 14 14 meadow:ground
+t 15 14 meadow:ground
+t 16 14 meadow:ground
+t 17 14 meadow:ground
+t 18 14 meadow:ground
+t 19 14 meadow:ground
+t 20 14 meadow:ground
+t 21 14 meadow:ground
+t 22 14 meadow:ground
+t 23 14 meadow:ground
+t 24 14 meadow:ground
+t 25 14 meadow:ground
+t 26 14 meadow:ground
+t 27 14 meadow:ground
+t 28 14 meadow:ground
+t 29 14 meadow:ground
+t 30 14 meadow:ground
+t 31 14 meadow:ground
+t 32 14 meadow:ground
+t 33 14 meadow:ground
+t 34 14 meadow:ground
+t 35 14 meadow:ground
+t 36 14 meadow:ground
+t 37 14 meadow:ground
+t 38 14 meadow:ground
+t 39 14 meadow:ground
+t 40 14 meadow:ground
+t 41 14 meadow:ground
+t 42 14 meadow:ground
+t 43 14 meadow:ground
+t 44 14 meadow:ground
+t 45 14 meadow:ground
+t 46 14 meadow:ground
+t 47 14 meadow:ground
+t 48 14 meadow:ground
+t 49 14 meadow:ground
+t 50 14 meadow:ground
+t 51 14 meadow:ground
+t 52 14 meadow:ground
+t 53 14 meadow:ground
+t 54 14 meadow:ground
+t 55 14 meadow:ground
+t 56 14 meadow:ground
+t 57 14 meadow:ground
+t 58 14 meadow:ground
+t 59 14 meadow:ground
+t 60 14 meadow:ground
+t 61 14 meadow:ground
+t 62 14 meadow:ground
+t 63 14 meadow:ground
+t 64 14 meadow:ground
+t 65 14 meadow:ground
+t 66 14 meadow:ground
+t 67 14 meadow:ground
+t 68 14 meadow:ground
+t 69 14 meadow:ground
+n 0 0 light_environment color=70,75,120;sun_brightness=0.85;sun_angle=75
+n 12 9 nipper 
+n 20 8 nipper shoot=1
+n 8 11 powder_keg 
+n 27 11 powder_keg 
+n 24 11 switch_button 
+n 67 11 cannon 
+n 16 9 light flicker=0.2
+n 40 7 light color=80,160,255;radius=80
+n 54 6 light_spot sweep=35;sweep_speed=1.5
+n 63 6 light_spot color=255,120,120;cone=35
+n 33 2 trigger_weather type=rain;tw=16;th=10;collide=1
+n 1 1 trigger_weather type=snow;tw=14;th=11;collide=1
+n 50 6 trigger_weather type=embers;tw=14;th=6
+n 34 11 trigger_swim tw=12;th=3
+n 49 10 env_shake th=2;duration=1;amplitude=5
+n 68 11 trigger_goal th=6
+n 4 11 particle_emitter effect=smoke
+n 17 11 particle_emitter effect=fire;rate=18
+n 30 4 particle_emitter effect=leaves;rate=3
+n 40 9 lantern_newt 

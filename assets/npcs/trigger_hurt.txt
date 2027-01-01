@@ -1,0 +1,9 @@
+image=trigger_hurt.png
+frame_w=16
+frame_h=16
+kind=trigger
+action=hurt
+damage=1
+props=damage,tw,th
+
+category=triggers

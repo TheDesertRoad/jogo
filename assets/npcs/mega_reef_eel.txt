@@ -1,0 +1,26 @@
+image=mega_reef_eel.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=lunge
+speed=160
+score=200
+damage=1
+range=130
+stomp=hurt
+invincible=1
+size=2.5
+category=enemies
+props=speed,range,size,damage,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill
+; every=2
+back_speed=40

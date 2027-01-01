@@ -1,0 +1,27 @@
+image=marrow_golem.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=boss
+speed=20
+score=5000
+damage=1
+hp=5
+size=2
+category=bosses
+shoot=boss_bolt
+every=2.2
+jump=230
+fireproof=1
+props=speed,every,jump,hp,size,shoot,damage,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+sound_shoot=fire
+; particle_death=kill
+particle_destroy=kill

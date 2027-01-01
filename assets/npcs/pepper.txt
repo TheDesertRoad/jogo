@@ -1,0 +1,19 @@
+image=pepper.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=item
+effect=form
+form=ember
+small_item=berry
+ai=still
+score=1000
+props=count,loop
+
+category=items
+
+ability=fire
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_collect=power

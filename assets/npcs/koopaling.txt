@@ -1,0 +1,39 @@
+image=boss_rivet.png
+frame_w=16
+frame_h=16
+frames=1
+fps=6
+
+kind=enemy
+category=bosses
+ai=koopaling
+
+w=16
+h=16
+size=2
+
+hp=5
+damage=1
+score=3000
+
+speed=38
+phase_speed_gain=0.12
+
+jump=210
+jump_every=1.8
+jump_speed_scale=1.25
+
+shoot=boss_bolt
+shoot_every=2.2
+shot_speed=125
+
+props=hp,damage,speed,phase_speed_gain,jump,jump_every,jump_speed_scale,shoot,shoot_every,shot_speed,on_touched,on_killed,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+sound_shoot=fire
+; particle_death=kill
+particle_destroy=kill

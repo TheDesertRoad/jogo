@@ -1,0 +1,25 @@
+image=wrapped_totem.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=walk
+speed=18
+score=5000
+damage=1
+hp=5
+size=1.5
+category=bosses
+stacked=1
+stack_sprites=stone_totem,stone_totem,stone_totem,wrapped_totem
+angry_stack_sprites=stone_totem,stone_totem,stone_totem,wrapped_totem
+props=speed,hp,size,stack_sprites,angry_stack_sprites,damage,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

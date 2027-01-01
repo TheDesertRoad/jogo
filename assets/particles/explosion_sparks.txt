@@ -1,0 +1,17 @@
+# Fast radial sparks with a warm-to-red color transition.
+shape=pixel
+count=30
+radial=1
+speed=105
+speed_random=72
+gravity=165
+drag=0.22
+life=0.38
+life_random=0.22
+size=3
+size_end=1
+color=255,226,132
+color_end=235,48,18
+alpha=1
+alpha_end=0
+add=1

@@ -1,0 +1,21 @@
+image=grub_mite.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=walk
+speed=36
+score=50
+damage=1
+size=0.55
+category=enemies
+props=speed,size,damage,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

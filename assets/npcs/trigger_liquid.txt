@@ -1,0 +1,13 @@
+image=trigger_liquid.png
+kind=trigger
+category=triggers
+action=body
+liquid=water
+waves=2
+tide=0
+period=6
+rise=32
+options_liquid=water,lava,poison
+props=liquid,damage,particle,rate,tile,tw,th,waves,tide,period,rise,color,alpha,swim,drag,current_x,current_y,start_level,enemies,post,post_strength,splash_sound,splash_particle
+options_enemies=default,kill,none
+options_post=none,blur,wave,underwater,pixel

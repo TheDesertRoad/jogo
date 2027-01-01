@@ -1,0 +1,11 @@
+image=lava_bomb_vent.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=spawner
+npc=fire_glob
+every=1.5
+vy=-320
+category=objects
+props=every,npc,on_killed,on_touched,on_start

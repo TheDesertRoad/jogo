@@ -1,0 +1,9 @@
+image=cannon.png
+kind=cannon
+every=3
+shoot=cannonball
+props=every,shoot
+category=enemies
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_shoot=fire

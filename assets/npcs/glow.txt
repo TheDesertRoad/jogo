@@ -1,0 +1,20 @@
+image=glow.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=item
+effect=star
+ai=hop
+speed=60
+jump=200
+duration=10
+score=1000
+props=count,loop
+
+category=items
+light_radius=44
+light_color=255,240,120
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_collect=power

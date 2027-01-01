@@ -1,0 +1,10 @@
+image=key.png
+kind=item
+effect=key
+ai=still
+props=on_killed,on_bounce,on_touched,on_start
+
+category=items
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_collect=item

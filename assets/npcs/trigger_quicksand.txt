@@ -1,0 +1,8 @@
+image=trigger_quicksand.png
+kind=trigger
+category=triggers
+action=quicksand
+sink=12
+jump=170
+slow=0.5
+props=sink,jump,slow,tw,th

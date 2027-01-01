@@ -1,0 +1,9 @@
+image=trigger_camera.png
+kind=trigger
+action=camera
+zoom=1.5
+angle=0
+transition=0.8
+props=zoom,angle,transition,tw,th,on_start,on_timer,timer,on_touched,on_killedplayer
+
+category=triggers

@@ -1,0 +1,14 @@
+angle=95
+speed=18
+density=3
+size=1
+length=0
+color=160,160,160
+alpha=0.8
+sway=6
+shape=auto
+rotation=0
+sprite_scale=1
+fps=6
+
+tile=

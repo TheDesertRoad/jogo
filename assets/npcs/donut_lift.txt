@@ -1,0 +1,14 @@
+image=donut_lift.png
+frames=1
+kind=platform
+ai=falling
+w=16
+h=16
+delay=0.5
+respawn=4
+category=objects
+props=delay,respawn,on_stepped,on_fall
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+fall_gravity=500
+max_fall=200

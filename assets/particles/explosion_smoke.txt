@@ -1,0 +1,16 @@
+# Expanding smoke puffs, generated from the built-in circle primitive.
+shape=circle
+count=8
+radial=1
+speed=25
+speed_random=19
+gravity=-10
+drag=0.8
+life=0.78
+life_random=0.34
+size=3
+size_end=13
+color=105,91,82
+color_end=48,44,43
+alpha=0.62
+alpha_end=0

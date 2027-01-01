@@ -1,0 +1,114 @@
+; Root TXT settings. Press F5 (or Reload in the editor) to re-read this file.
+;
+; [options] sets default audio volumes (0-10) and window mode.
+; [keys] sets default key bindings (all binding names from src/options.lua).
+; Once you change keys/audio/window in the in-game Options menu, settings.txt in
+; the LÖVE save folder is saved and overrides [options] and [keys] above defaults.
+; Note: twirl is left out on purpose so gameplay/*.txt twirl_key applies; add
+; twirl=<key> below (or bind it in the Options menu) to force a fixed key.
+
+[options]
+music=8
+sfx=8
+size=768x720
+full=0
+
+[keys]
+left=left
+right=right
+up=up
+down=down
+jump=z
+run=x
+reserve=lshift
+global_editor=f1
+global_reload=f5
+global_options=o
+global_start=return
+global_back=escape
+browser_up=up
+browser_down=down
+browser_select=return
+browser_back=escape
+browser_new=n
+browser_duplicate=d
+browser_rename=r
+browser_delete=delete
+browser_title=f1
+options_up=up
+options_down=down
+options_left=left
+options_right=right
+options_confirm=return
+options_back=escape
+ui_up=up
+ui_down=down
+ui_confirm=return
+ui_cancel=escape
+ui_backspace=backspace
+editor_move_left=left
+editor_move_right=right
+editor_move_up=up
+editor_move_down=down
+editor_fast=lshift
+editor_ctrl=lctrl
+editor_snap=lshift
+editor_pan=space
+editor_palette=space
+editor_layer_down=,
+editor_layer_up=.
+editor_tool_paint=1
+editor_tool_erase=2
+editor_tool_box=3
+editor_tool_fill=4
+editor_tool_select=5
+editor_tool_copy=6
+editor_tool_line=7
+editor_undo=z
+editor_redo=y
+editor_save=s
+editor_paste=v
+editor_copy=c
+editor_grid=g
+editor_minimap=m
+editor_effects=v
+editor_foreground=b
+editor_inspect=return
+editor_help=h
+editor_test_here=f
+editor_delete=delete
+editor_search=/
+editor_save_alt=f2
+editor_new_level=f3
+editor_prev_level=pageup
+editor_next_level=pagedown
+editor_path=t
+editor_start_point=p
+tileset_close=escape
+tileset_left=left
+tileset_right=right
+tileset_up=up
+tileset_down=down
+tileset_ctrl=lctrl
+tileset_shift=lshift
+tileset_select_all=a
+tileset_save=s
+tileset_copy=c
+tileset_paste=v
+
+; [files] master TXT paths and folders used by the loaders.
+; values/events: global numbers and event sounds/particles.
+; sound_config/music_config: [aliases] sections for sounds and music.
+; water_default: fallback water profile. lighting: lighting settings.
+; level_defaults: defaults for new levels/sections. levels_dir: level TXT folder.
+; player_master: main player TXT (filename stem used by Asset Editor too).
+[files]
+values=assets/settings/values.txt
+events=assets/settings/events.txt
+sound_config=assets/sounds/config.txt
+music_config=assets/music/config.txt
+water_default=assets/water/default.txt
+lighting=assets/lighting.txt
+level_defaults=assets/settings/level.txt
+levels_dir=assets/levels
+player_master=assets/player/mario.txt

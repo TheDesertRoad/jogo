@@ -1,0 +1,20 @@
+image=stone_totem.png
+category=enemies
+kind=enemy
+ai=pokey
+speed=16
+stacked=1
+hp=3
+score=200
+damage=1
+stack_sprites=wrapped_totem,stone_totem
+angry_stack_sprites=stone_totem,wrapped_totem
+props=hp,speed,stack_sprites,angry_stack_sprites,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

@@ -1,0 +1,9 @@
+color=20,18,38
+[layer]
+image=far.png
+speed=0.2
+drift=0
+[layer]
+image=spikes.png
+speed=0.6
+drift=0

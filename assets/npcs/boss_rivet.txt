@@ -1,0 +1,20 @@
+image=boss_rivet.png
+category=bosses
+kind=enemy
+ai=boss
+hp=3
+size=1.5
+speed=45
+jump=260
+every=1.6
+damage=1
+score=2000
+props=hp,speed,jump,every,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

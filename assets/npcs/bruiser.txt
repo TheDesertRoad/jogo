@@ -1,0 +1,27 @@
+image=bruiser.png
+frame_w=16
+frame_h=16
+frames=2
+fps=4
+kind=enemy
+ai=broozer
+speed=20
+charge_speed=125
+windup_time=0.25
+charge_duration=1.4
+score=500
+damage=1
+hp=3
+size=1.5
+range=150
+breaks=1
+category=enemies
+props=speed,charge_speed,windup_time,charge_duration,range,hp,size,damage,on_killed,on_touched,on_start
+
+; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
+sound_stomp=stomp
+sound_kick=kick
+; sound_death=kick
+; sound_touch=none
+; particle_death=kill
+particle_destroy=kill

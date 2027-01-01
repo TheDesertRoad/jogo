@@ -1,0 +1,11 @@
+image=seed.png
+frame_w=6
+frame_h=6
+w=6
+h=6
+kind=hazard
+ai=seed
+speed=70
+damage=1
+props=
+category=enemies
