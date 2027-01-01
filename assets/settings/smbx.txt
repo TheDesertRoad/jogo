@@ -1,0 +1,51 @@
+; SMBX 1.3 physics, taken from smbx-legacy-source (modMain.bas SetupPhysics, modPlayer.bas, modNPC.bas).
+; Units are the ORIGINAL ones: pixels per frame on 32px blocks. The game converts them to 16px tiles.
+; Press F5 (or restart the level) after editing.
+; physics_model=classic brings back the previous player movement.
+physics_model=smbx
+fps=65
+
+; --- player
+walk_speed=3
+run_speed=6
+walk_accel=0.1
+run_accel=0.05
+skid=0.18
+friction=0.07
+stop_speed=0.18
+overspeed_decel=0.1
+gravity=0.4
+max_fall=12
+jump_velocity=5.7
+jump_frames=20
+spin_frames_less=6
+jump_speed_bonus=0.2
+npc_jump_frames=22
+water_speed_scale=0.5
+
+; --- NPCs and carried objects
+npc_gravity=0.26
+npc_max_fall=8
+npc_walk_speed=1.2
+shell_speed=7.1
+shell_throw_up=11
+shell_up_forward=7
+throw_x=5
+throw_y=6
+throw_up=10
+throw_up_forward_x=3
+throw_up_forward_y=8
+can_hurt_wait=30
+pluck_frames=12
+
+; frozen enemies: 0 = forever (SMBX), above 0 = seconds, -1 = use freeze= of the projectile
+ice_block_time=0
+; 0 = shells never wake up, otherwise seconds
+shell_wake=0
+
+; --- NPC behaviour (1 on, 0 off)
+npc_face_player=1
+npc_turn_on_touch=1
+npc_respawn=1
+npc_respawn_frames=180
+turn_ais=walk,goomba,koopa,hop,chase,paragoomba,hopfly

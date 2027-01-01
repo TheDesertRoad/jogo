@@ -1,5 +1,6 @@
 local R=require("src.res")
 local V={}
+V.mode="level" -- "level" or "world": which folder and defaults are used
 local STR_KEYS={name=true,next=true,music=true,bg=true,rules=true,front_parallax=true}
 local function conv(k,v)
 	if STR_KEYS[k] then return tostring(v) end
@@ -7,8 +8,10 @@ local function conv(k,v)
 	return num~=nil and num or v
 end
 local function levelsDir()
-	local d=tostring(R.path("levels_dir","assets/levels") or "assets/levels"):gsub("\\","/"):gsub("/+$","")
-	if d=="" then d="assets/levels" end
+	local world=V.mode=="world"
+	local def=world and "assets/worlds" or "assets/levels"
+	local d=tostring(R.path(world and "worlds_dir" or "levels_dir",def) or def):gsub("\\","/"):gsub("/+$","")
+	if d=="" then d=def end
 	return d
 end
 V.dir=levelsDir
@@ -16,7 +19,7 @@ local function path(n) return levelsDir().."/"..tostring(n)..".txt" end
 local function levelDefaults()
 	local top={name="New level",next="",rules="default",time=400,start=1,sx=2,sy=11}
 	local secDef={music="Overworld",bg="bg_overworld",width=60,height=15,autoscroll=0,autoscroll_y=0,free=0,front_parallax=""}
-	local p=R.path("level_defaults","assets/settings/level.txt")
+	local p=V.mode=="world" and R.path("world_defaults","assets/settings/world_map.txt") or R.path("level_defaults","assets/settings/level.txt")
 	if love.filesystem.getInfo(p) then
 		local ok,doc=pcall(R.parse,p)
 		if ok and type(doc)=="table" then
@@ -36,6 +39,13 @@ local function levelDefaults()
 	return top,secDef
 end
 V.levelDefaults=levelDefaults
+-- Editor palettes: map objects only in world mode, enemies and items only in level mode.
+function V.visible(d)
+	if not d or not d.kind then return true end
+	if d.mode=="both" then return true end
+	if V.mode=="world" then return d.mode=="world" or d.kind=="trigger" or d.kind=="light" or d.kind=="emitter" end
+	return d.mode~="world"
+end
 function V.key(x,y) return y*65536+x end
 function V.section()
 	local _,d=levelDefaults()

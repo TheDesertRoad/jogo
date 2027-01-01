@@ -1,6 +1,7 @@
 image=root_crop.png
 category=items
 kind=prop
-ai=still
-grabbable=1
-props=contains,on_killed,on_touched,on_start
+ai=buried
+; what comes out when pulled. A comma list picks one at random.
+contains=turnip,beet
+props=contains,on_plucked,on_start

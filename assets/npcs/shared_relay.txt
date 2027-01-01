@@ -1,0 +1,7 @@
+image=logic_counter.png
+category=logic
+mode=both
+kind=relay
+ai=still
+; emits on_true / on_false from shared flags, e.g. requires=switch_red,cleared:2,!secret
+props=name,requires,on_true,on_false

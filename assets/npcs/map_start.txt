@@ -1,0 +1,6 @@
+image=info_target.png
+category=world
+mode=world
+kind=map_start
+ai=still
+props=name,state,links,reach,on_enter,on_start

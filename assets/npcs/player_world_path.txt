@@ -1,0 +1,7 @@
+image=blue_coin.png
+category=world
+mode=world
+kind=map_path
+ai=still
+tint=250,230,160
+props=name,speed,state,requires,hidden,reach,links,on_enter,on_leave

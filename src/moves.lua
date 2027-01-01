@@ -13,7 +13,7 @@ local DEFAULT={
 	ground_pound=1,ground_pound_underwater=0,pound_speed=330,pound_hover=0.18,
 	wall_jump=1,wall_jump_underwater=0,wall_slide_speed=50,wall_jump_x=150,wall_jump_y=245,
 	triple_jump=1,triple_jump_underwater=0,triple_window=0.2,triple_min_speed=60,jump2=1.12,jump3=1.28,
-	coyote_time=0.09,jump_buffer=0.12,
+	coyote_time=0.09,jump_buffer=0.12,jump_speed_bonus=0.2,
 	jump_hold=0.333333,spin_jump_hold=0.233333,spin_duration=0.417,
 	run_meter_time=0.583333,fly_time=5.333333,spin_fly_time=2.5,fly_flap=135,fly_lift=1800,
 			leaf_glide_speed=48,
@@ -81,10 +81,20 @@ end
 
 ---------------------------------------------------------------- jumping
 local function startJumpHold(P,phys,key,duration,scale)
-	P.jumpVelocity=-(phys.jump+abs(P.vx)*0.2)*(scale or 1)
+	P.jumpVelocity=-(phys.jump+abs(P.vx)*opt("jump_speed_bonus"))*(scale or 1)
 	P.jumpHold=duration
 	P.jumpHoldKey=key
 	P.vy=P.jumpVelocity
+end
+
+-- Bounce off a stomped NPC. Holding jump keeps rising for 22 frames, as in SMBX.
+function M.bounce()
+	local P,phys=W.P(),W.phys()
+	P.vy,P.ground,P.pound=-phys.bounce,false,nil
+	local key=W.held("jump") and "jump" or W.twirlHeld() and "twirl"
+	if key then
+		P.jumpVelocity,P.jumpHold,P.jumpHoldKey=-phys.bounce,require("src.smbx").time("npc_jump_frames"),key
+	else P.jumpHold=0 end
 end
 
 local function jump(P,phys)
@@ -290,6 +300,7 @@ function M.runKey()
 		if m.mouth then
 			-- Spit a held enemy or shell back out as a projectile.
 			local o=m.mouth; m.mouth=nil
+			o.frozen,o.solidBody,o.iceSlide=nil,nil,nil
 			o.dead,o.thrown,o.awake,o.grace=false,true,true,0.4
 			o.ax,o.ay,o.hx,o.hy,o.post=nil,nil,nil,nil,nil
 			o.x,o.y,o.vx,o.vy=P.x+(P.face>0 and P.w or -o.w),P.y+P.h-o.h-6,P.face*230,-60

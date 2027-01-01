@@ -1,0 +1,7 @@
+image=switch_button.png
+category=logic
+mode=both
+kind=color_switch
+ai=still
+color=red
+props=name,color,mode,on_on,on_off

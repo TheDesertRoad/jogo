@@ -1,0 +1,7 @@
+image=switch_button.png
+category=logic
+mode=both
+kind=color_block
+ai=still
+color=red
+props=name,color,invert

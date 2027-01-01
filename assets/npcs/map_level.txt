@@ -1,0 +1,6 @@
+image=checkpoint.png
+category=world
+mode=world
+kind=map_level
+ai=still
+props=name,level,title,requires,unlock,hidden,state,speed,reach,links,on_clear,on_enter

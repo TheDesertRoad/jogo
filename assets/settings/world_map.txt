@@ -1,0 +1,16 @@
+; Defaults for a NEW world map (browser in Worlds mode, then New).
+name=New world
+rules=default
+time=400
+start=1
+sx=2
+sy=7
+
+[section]
+music=Overworld
+bg=bg_overworld
+width=40
+height=30
+free=1
+autoscroll=0
+autoscroll_y=0

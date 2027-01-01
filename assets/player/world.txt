@@ -1,0 +1,32 @@
+; The map walker. image= is a file in assets/player (or a full assets/... path).
+; frame_x/frame_y are the top left of the first frame, frames side by side.
+image=player.png
+frame_w=16
+frame_h=15
+frame_x=0
+frame_y=0
+frames=4
+fps=8
+scale=1
+offset_x=0
+offset_y=-4
+speed=80
+tint=255,255,255
+sound_move=
+sound_enter=level_enter
+sound_blocked=bump
+
+; States. A path node (state=), an entity TXT (map_state=) or a tile TXT (map_state=)
+; switches the walker to [state_NAME]. Any key above can be overridden.
+[state_swim]
+speed=50
+tint=150,190,255
+offset_y=0
+
+[state_climb]
+speed=40
+fps=12
+
+[state_fast]
+speed=140
+fps=14

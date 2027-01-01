@@ -10,6 +10,7 @@ local O=require("src.options")
 local postShader
 local POST={blur=1,wave=2,underwater=3,pixel=4}
 
+local Sm,It,Wd,Sh=require("src.smbx"),require("src.items"),require("src.world"),require("src.shared")
 local function postFx(p)
 	if not p then return end
 	local profile=(R.postprocessing and R.postprocessing[tostring(p.profile or "default")]) or {}
@@ -441,8 +442,8 @@ local function build(src)
 		track={},water={},donuts={},fx={},physicsTiles={},walls={},secretTiles={},
 		free=src.free==1,tiles={},ents={},loot={},bumps={},bumpAnim={},paths={},
 		camx=0,camy=0,zoom=1,angle=0,zoomTarget=1,angleTarget=0,cameraEase=0.8,
-		w=src.width,h=src.height,auto=0,speed=src.autoscroll or 0,
-		speed_y=src.autoscroll_y or 0,music=src.music,bg=src.bg,
+		w=src.width,h=src.height,auto=0,speed=tonumber(src.autoscroll) or 0,
+		speed_y=tonumber(src.autoscroll_y) or 0,music=src.music,bg=src.bg,
 		frontParallax=src.front_parallax
 	}
 
@@ -675,6 +676,8 @@ function G.start(name,form,test)
 	phys={}
 	for k,v in pairs(R.physics) do phys[k]=v end
 	for k,v in pairs(rules) do phys[k]=v end
+	Sm.load(); Wd.load(); Sm.apply(phys,rules)
+	G.worldMode=V.mode=="world"
 	G.keys=0
 	secs={}
 	for i,s in ipairs(L.sections) do secs[i]=build(s) end
@@ -709,7 +712,13 @@ function G.start(name,form,test)
 	end
 
 	for _,s in ipairs(secs) do prepare(s) end
+	It.snapshot(secs)
 	enter(secs[c.i] and c.i or 1,c.x*T+2,c.y*T)
+	if G.worldMode then
+		local want=Sh.data.section
+		if want and secs[want] and want~=P.section then enter(want,32,32) end
+		Wd.enterWorld()
+	end
 end
 
 function G.begin(name,test)
@@ -727,7 +736,60 @@ function G.begin(name,test)
 	cfg={game=gameOptions,keys=O.keys}
 	G.score,G.coins,G.lives,check=0,0,tonumber(cfg.game.lives) or 3,nil
 	G.counts,G.carry,G.reserve={},nil,nil
-	G.start(name or tostring(cfg.game.first_level or 1),"small",test)
+	G.ctx,G.worldName=nil,nil
+	Sh.reset(); Wd.load()
+	if not name then
+		local w=tostring(Wd.cfg("start_world",""))
+		V.mode="world"
+		if w~="" and V.exists(w) then name=w else V.mode="level" end
+	end
+	local form="small"
+	if V.mode=="world" then
+		G.worldName=name
+		if not test and Sh.load(name) then
+			G.lives=max(1,tonumber(Sh.data.lives) or G.lives)
+			G.coins,G.score=tonumber(Sh.data.coins) or 0,tonumber(Sh.data.score) or 0
+			form=tostring(Sh.data.form or "small")
+		end
+	end
+	G.start(name or tostring(cfg.game.first_level or 1),form,test)
+end
+
+function G.saveWorld()
+	if not G.worldName then return end
+	local d=Sh.data
+	d.lives,d.coins,d.score=G.lives,G.coins,G.score
+	if P and P.form then d.form=P.form end
+	if not G.test and tonumber(Wd.cfg("autosave",1))==1 then Sh.save(G.worldName) end
+end
+function G.goLevel(level,ctx)
+	ctx.form,ctx.section,G.exit=P.form,P.section,nil
+	Sh.data.section=P.section
+	G.saveWorld()
+	G.ctx,V.mode,check,G.startName=ctx,"level",nil,nil
+	G.start(level,ctx.form,G.test)
+end
+-- back to the world map from a level entered there
+function G.returnWorld(cleared)
+	local ctx=G.ctx
+	if not ctx then return end
+	local form=cleared and P.form or "small"
+	if cleared then
+		Sh.set("cleared:"..ctx.level,true)
+		if G.exit then Sh.set("cleared:"..ctx.level..":"..G.exit,true) end
+		for f in tostring(ctx.unlock or ""):gmatch("[^,%s]+") do Sh.set(f,true) end
+		if ctx.roamer then Sh.set("gone:"..ctx.roamer,true) end
+	end
+	G.ctx,V.mode,check,G.startName,G.exit=nil,"world",nil,nil,nil
+	Sh.data.section,Sh.data.node=ctx.section,ctx.node
+	G.start(G.worldName,form,G.test)
+	P.form=P.form or form
+	if cleared then
+		for _,e in ipairs(S.ents) do
+			if e.d.kind=="map_level" and tostring(e.p.level or e.d.level)==ctx.level then emit(e,"clear") end
+		end
+	end
+	G.saveWorld()
 end
 
 local function tileAt(tx,ty)
@@ -2223,7 +2285,8 @@ end
 
 function M_freeze(e,t)
 	if tonumber(prop(e,"immune_ice"))==1 or e.hp or e.frozen then return end
-	e.frozen,e.vx0=t,e.vx
+	e.vx0=e.vx
+	It.freeze(e,t)
 	C.sfx("freeze",e)
 end
 
@@ -2325,6 +2388,14 @@ local function entityInput(e,i,v)
 end
 
 local function input(q)
+	if q.name=="shared" or q.name=="world" then
+		local f=tostring(q.param or "")
+		if q.input=="set" or q.input=="unlock" then Sh.set(f,true)
+		elseif q.input=="clear" or q.input=="lock" then Sh.set(f,false)
+		elseif q.input=="toggle" then Sh.toggle(f)
+		elseif q.input=="save" then G.saveWorld() end
+		return
+	end
 	if q.name=="player" then
 		if q.input=="hurt" then
 			hurt(1)
@@ -2495,7 +2566,7 @@ local function goalStep(dt)
 		local n=min(floor(time),4)
 		time,G.score=time-n,G.score+n*(prop(q.e,"time_points") or C.v("goal_time_points",50))
 		if n>0 and floor(q.t*60)%6==0 then C.sfx("tally",q.e) end
-		if n<=0 and q.t>1 then finish(prop(q.e,"level"),q.e.p.start,true) end
+		if n<=0 and q.t>1 then G.exit=q.e.p.exit; finish(prop(q.e,"level"),q.e.p.start,true) end
 	end
 
 	S.camx=max(S.camx,min(P.x-G.vw/2+16,S.w*T-G.vw))
@@ -2631,7 +2702,18 @@ local function updatePlayer(dt)
 	local grip,slide=m.accel or 1,m.friction or 1
 	if P.wet then top=top*0.6*(P.drag or 1) end
 
-if dir~=0 then
+local smbx=Sm.on()
+if smbx and not P.sliding then
+	if dir~=0 and P.ground and not P.wet and P.face~=dir and abs(P.vx)>phys.walk_speed+5 then
+		P.runTurnTimer=0.25
+		stateFx("run_turn")
+	end
+	P.vx=Sm.horizontal(P.vx,{dir=dir,run=down(k.run),ground=P.ground and true or false,wet=P.wet,ducking=P.duck,
+		grip=grip,slide=slide,scale=(top/(down(k.run) and phys.run_speed or phys.walk_speed))/(P.wet and 0.6 or 1)},dt)
+	if dir~=0 then P.face=dir end
+elseif smbx then
+	-- sliding down a slope is handled below
+elseif dir~=0 then
 	local runTurnSpeed=tonumber(phys.walk_speed) or 90
 
 if P.ground and not P.sliding and not P.wet
@@ -2694,7 +2776,7 @@ end
 		end
 	end
 
-	if P.duck and P.ground then P.vx=P.vx*0.9 end
+	if P.duck and P.ground and not smbx then P.vx=P.vx*0.9 end
 	P.climbing=ladder and (P.climbing or vert~=0) and P.vy>-100
 	if P.climbing then P.vx,P.vy=dir*50,vert*60 end
 
@@ -2873,6 +2955,9 @@ end
 function pickup(e)
 	local inside=e.p.contains or e.d.contains
 	if inside then
+		local list={}
+		for id in tostring(inside):gmatch("[^,%s]+") do list[#list+1]=id end
+		inside=list[love.math.random(max(1,#list))]
 		e.dead=true
 		e=make(inside,e.x,e.y-T)
 		if not e then return end
@@ -2880,7 +2965,7 @@ function pickup(e)
 		if e.d.grabbable~=1 then return end
 	end
 
-	e.awake,e.kicked,P.hold=true,false,e
+	e.awake,e.kicked,e.thrown,e.solidBody,P.hold=true,false,false,nil,e
 	C.sfx("warp_locked")
 end
 
@@ -3326,105 +3411,11 @@ local function updateEnts(dt)
 
 		if e.dead then
 		elseif e.off or d.kind=="start" then
-		elseif e==P.hold then
-			if e.frozen then
-				e.frozen=e.frozen-dt
-				if e.frozen<=0 then
-					e.frozen=nil
-					e.freezeBaseX=nil
-					e.freezeShakeT=nil
-					P.hold=nil
-				end
-			end
+		elseif It.update(e,dt) then
 
-			e.x=P.x+(P.w-e.w)/2
-			e.y=P.y-e.h+2
+		elseif d.kind:sub(1,4)=="map_" or d.kind=="color_switch" or d.kind=="color_block" or d.kind=="relay" then
 
-			if not down(cfg.keys.run) then
-				-- Remove the frozen update state before throwing.
-				-- Otherwise the frozen branch overrides the throw velocity.
-				e.frozen=nil
-				e.freezeBaseX=nil
-				e.freezeShakeT=nil
-				P.hold=nil
-				e.thrown=true
-				e.grace=0.3
-
-				local throwSpeed=tonumber(prop(e,"throw_speed")) or 190
-				local throwLift=tonumber(prop(e,"throw_lift")) or 120
-				e.vx=P.face*throwSpeed+P.vx*0.25
-
-				if down(cfg.keys.down) then
-					e.vy=0
-				else
-					e.vy=-throwLift
-				end
-
-				e.ground=false
-				e.onEnt=nil
-				e.headEnt=nil
-				e.sideEnt=nil
-				e.awake=true
-				C.sfx("throw",e)
-			end
-
-		elseif e.frozen then
-			e.frozen=e.frozen-dt
-
-			-- Frozen enemies wobble shortly before the ice expires.
-			local shakeTime=tonumber(prop(e,"freeze_shake_time")) or 0.45
-			if e.frozen<=shakeTime then
-				e.freezeBaseX=e.freezeBaseX or e.x
-				e.freezeShakeT=(e.freezeShakeT or 0)+dt
-				e.x=e.freezeBaseX+math.sin(e.freezeShakeT*42)*(tonumber(prop(e,"freeze_shake")) or 1.5)
-			end
-
-			-- Frozen enemies float at the surface of water volumes.
-			local floating=false
-			for _,volume in ipairs(S.water or {}) do
-				if not volume.off and tostring(prop(volume,"liquid") or "water")=="water"
-					and e.x<volume.x+volume.w and e.x+e.w>volume.x
-					and e.y<volume.y+volume.h and e.y+e.h>volume.y then
-					e.y=e.y+(volume.y-e.h-e.y)*min(1,dt*(tonumber(prop(e,"freeze_float_speed")) or 2.5))
-					e.vy=0
-					floating=true
-					break
-				end
-			end
-
-			if not floating then e.vy=min((e.vy or 0)+900*dt,240) end
-			local vx=e.vx
-			e.vx=0
-			move(e,dt)
-			e.vx=vx
-
-			if e.frozen<=0 then
-				e.frozen=nil
-				e.freezeBaseX=nil
-				e.freezeShakeT=nil
-			else
-				local near=P.x<e.x+e.w+2 and P.x+P.w>e.x-2 and P.y<e.y+e.h and P.y+P.h>e.y-2
-				local top=near and (P.prevFeet or 0)<=e.y+5 and P.vy>=0
-
-				if (P.pound or P.wild) and overlap(P,e) then
-					e.byStomp=true
-					e.frozen=nil
-					kill(e,P)
-					P.pound=nil
-					P.vy=-phys.bounce
-					for _,pn in ipairs(C.particles("break",e)) do fx(pn,e.x+e.w/2,e.y+e.h/2) end
-				elseif near and not P.hold and down(cfg.keys.run) and (not top or down(cfg.keys.down)) then
-					P.hold=e
-				elseif overlap(P,e) or top then
-					if top then
-						P.y,P.vy,P.ground=e.y-P.h,0,true
-					elseif P.x+P.w/2<e.x+e.w/2 then
-						P.x,P.vx=e.x-P.w,min(0,P.vx)
-					else
-						P.x,P.vx=e.x+e.w,max(0,P.vx)
-					end
-				end
-			end
+		elseif It.activate(e,dt) then
 
 		elseif d.kind=="light" or d.kind=="emitter" then
 			if e.p.path then follow(e,dt) end
@@ -3560,23 +3551,6 @@ local function updateEnts(dt)
 				e.down=e.down-dt
 				if e.down<=0 then e.down=nil end
 
-			elseif e.thrown then
-				e.vy=e.vy+600*dt
-				move(e,dt)
-				for _,o in ipairs(S.ents) do
-					if o~=e and not o.dead and not o.hidden and o.d.kind=="enemy" and overlap(e,o) then
-						kill(o,e)
-						e.dead=true
-					end
-				end
-				local b=e.sideEnt or e.onEnt
-				if b then powHit(b) end
-				if e.hitx or e.ground then
-					e.dead=true
-					for _,pn in ipairs(C.particles("destroy",e)) do fx(pn,e.x,e.y) end
-					C.sfx("impact",e)
-				end
-
 			elseif e.p.path then
 				follow(e,dt)
 
@@ -3668,7 +3642,7 @@ local function updateEnts(dt)
 
 			elseif ai~="still" then
 				local wet=inWater(e.x+e.w/2,e.y+e.h/2)
-				e.vy=min(e.vy+(wet and 200 or d.gravity or 900)*dt,wet and 40 or 240)
+				e.vy=min(e.vy+(wet and 200 or d.gravity or Sm.acc("npc_gravity"))*dt,wet and 40 or Sm.spd("npc_max_fall"))
 				local vx=e.vx
 				if wet then e.vx=vx*0.6 end
 				move(e,dt)
@@ -3718,7 +3692,9 @@ local function updateEnts(dt)
 				if d.kind=="shot" or e.kicked then
 					for _,o in ipairs(S.ents) do
 						if o~=e and not o.dead and not o.hidden and o.awake and o.d.kind=="enemy" and overlap(e,o) then
-							if d.freeze then
+							if o.frozen then
+								if not d.freeze then It.thaw(o) end
+							elseif d.freeze then
 								M_freeze(o,d.freeze)
 							else
 								kill(o,e)
@@ -3811,7 +3787,8 @@ local twirlOldHP,twirlOldDead,twirlOldFuse=e.hp,e.dead,e.fuse
 							if stomp then P.vy=-phys.bounce end
 
 						elseif stomp then
-							P.vy,P.y=-phys.bounce,e.y-P.h
+							P.y=e.y-P.h
+							M.bounce()
 
 							if d.stomp=="collapse" then
 								e.down=prop(e,"revive") or 5
@@ -3831,7 +3808,7 @@ local twirlOldHP,twirlOldDead,twirlOldFuse=e.hp,e.dead,e.fuse
 								C.sfx("stomp",e)
 
 							elseif d.stomp=="shell" then
-								e.shelled,e.kicked,e.vx,e.p.path=true,false,0,nil
+								e.shelled,e.kicked,e.vx,e.p.path,e.grace=true,false,0,nil,0.2
 								chain(P,e)
 								C.sfx("stomp",e)
 
@@ -3854,13 +3831,15 @@ local twirlOldHP,twirlOldDead,twirlOldFuse=e.hp,e.dead,e.fuse
 				end
 
 				if e.grace then e.grace=e.grace-dt end
-				if e.y>S.h*T or (not e.p.path and S.auto==0 and not S.free and e.x<S.camx-64) then
+				if e.y>S.h*T or (not e.p.path and not e.origin and S.auto==0 and not S.free and e.x<S.camx-64) then
 					e.dead=true
 				end
 			end
 		end
 	end
 
+	It.collide()
+	Wd.logic(S.ents)
 	springContacts(dt)
 	attach()
 
@@ -3998,7 +3977,7 @@ function G.update(dt)
 			end
 		end
 
-		if not P.goal then time=time-dt*cfg.game.timer_rate end
+		if not P.goal and not G.worldMode then time=time-dt*cfg.game.timer_rate end
 		noteT=noteT-dt
 		S.solids={}
 
@@ -4023,7 +4002,12 @@ function G.update(dt)
 		if time<=0 and not P.goal and G.state=="play" then die() end
 
 		local sequenceBusy=sequences(dt)
-		if sequenceBusy then
+		if G.worldMode then
+			if G.state=="play" and not sequenceBusy then
+				Wd.update(dt)
+				if G.worldMode and G.state=="play" then updateEnts(dt); R.setZone(S.soundfx) end
+			end
+		elseif sequenceBusy then
 			if G.state=="play" then syncPlayerState(dt) end
 		elseif G.state=="play" then
 			updatePlayer(dt)
@@ -4078,7 +4062,9 @@ end
 		if G.state=="clear" then
 			check=nil
 			local n=G.goto_ or L.next
-			if G.test then
+			if G.ctx then
+				G.returnWorld(true)
+			elseif G.test then
 				G.state="edit"
 			elseif n~="" then
 				G.carry=P.mount
@@ -4086,6 +4072,8 @@ end
 			else
 				G.state="win"
 			end
+		elseif G.ctx and G.lives>0 then
+			G.returnWorld(false)
 		elseif G.test then
 			G.state="edit"
 		elseif G.lives>0 then
@@ -4098,6 +4086,7 @@ end
 
 function G.key(key)
 	if not P or G.state~="play" then return end
+	if G.worldMode then Wd.key(key,cfg.keys); return end
 	local twirlKey=O.custom.twirl and cfg.keys.twirl or (rules.twirl_key or cfg.keys.twirl)
 	if P.hold and rules.grab_jump==0 and key==cfg.keys.jump then return end
 	if G.state~="play" or (P.auto and not G.autoKey) or P.warp or P.goal then return end
@@ -4394,6 +4383,7 @@ g.translate(-floor(camx),-floor(camy))
 				end
 
 			elseif d.kind~="trigger" and d.kind~="start" and d.kind~="light" and d.kind~="emitter"
+				and d.kind:sub(1,4)~="map_" and d.kind~="relay"
 				and not e.off and (prop(e,"ai")=="plant")==plants then
 
 				-- Render sprite chains and leash posts separately from the NPC body.
@@ -4581,14 +4571,15 @@ end
 	extra(-3,-1)
 
 if P.warp and P.warp.style~="door" then
-	if G.state~="dead" then player() end
+	if G.state~="dead" and not G.worldMode then player() end
 	layer(false)
 	npcs(false)
 else
 	layer(false)
 	npcs(false)
-	if G.state~="dead" then player() end
+	if G.state~="dead" and not G.worldMode then player() end
 end
+	Wd.draw(now)
 
 	for _,line in ipairs(S.slopeLines or {}) do
 		if tonumber(line.visible)==nil or tonumber(line.visible)~=0 then
@@ -4793,8 +4784,12 @@ R.drawBackgroundFront(
 		g.print(P.mount.ability,6,42)
 	end
 
-	g.print(("SCORE %06d  COIN %02d  x%d  TIME %d"):format(G.score,G.coins,G.lives,max(0,floor(time))),6,4)
-	g.printf(noteT>0 and note or L.name,0,18,G.vw,"center")
+	if G.worldMode then
+		Wd.hud()
+	else
+		g.print(("SCORE %06d  COIN %02d  x%d  TIME %d"):format(G.score,G.coins,G.lives,max(0,floor(time))),6,4)
+	end
+	g.printf(noteT>0 and note or G.worldMode and Wd.title() or L.name,0,18,G.vw,"center")
 end
 
 AI.bind({
@@ -4840,6 +4835,7 @@ M.bind({
 	kill=kill,
 	coin=coin,
 	setForm=setForm,
+	bounce=function() M.bounce() end,
 	emit=emit,
 	collect=collect,
 	held=function(a) return down(cfg.keys[a]) end,
@@ -4851,6 +4847,18 @@ M.bind({
 	note=function(t)
 		note,noteT=t,4
 	end
+})
+
+It.bind({
+	P=function() return P end,S=function() return S end,G=G,rules=function() return rules end,
+	prop=prop,move=move,overlap=overlap,kill=kill,bump=bump,blocks=blocks,fx=fx,emit=emit,hurt=hurt,
+	powHit=powHit,pickup=function(e) pickup(e) end,bounce=function() M.bounce() end,
+	held=function(a) return down(cfg.keys[a]) end
+})
+Wd.bind({
+	P=function() return P end,S=function() return S end,G=G,prop=prop,overlap=overlap,emit=emit,recolor=recolor,
+	tileAt=tileAt,held=function(a) return down(cfg.keys[a]) end,note=function(t) note,noteT=t,4 end,
+	sec=function() return P.section end,goLevel=function(l,c) G.goLevel(l,c) end
 })
 
 return G

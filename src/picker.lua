@@ -33,7 +33,10 @@ local function registry(kind)
 	return kind=="Tiles" and R.tiles or R.npcs
 end
 local function ids(kind)
-	return kind=="Tiles" and R.tileList or R.npcList
+	if kind=="Tiles" then return R.tileList end
+	local V,o=require("src.level"),{}
+	for _,id in ipairs(R.npcList) do if V.visible(R.npcs[id]) then o[#o+1]=id end end
+	return o
 end
 local function stateName(kind) return kind=="Tiles" and "tiles" or "objects" end
 local function defCategory(d)

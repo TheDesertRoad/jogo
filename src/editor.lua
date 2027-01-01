@@ -129,14 +129,14 @@ local function defs() return E.kind=="Tiles" and R.tiles or R.npcs end
 local function category(d) return tostring(d.category or d.kind or d.set) end
 local function categories()
 	local seen={}
-	for _,d in pairs(defs()) do seen[category(d)]=true end
+	for _,d in pairs(defs()) do if V.visible(d) then seen[category(d)]=true end end
 	return keys(seen)
 end
 local function palette()
 	if E.search then
 		local o={}
 		for _,id in ipairs(E.kind=="Tiles" and R.tileList or R.npcList) do
-			if id:find(E.search,1,true) then o[#o+1]=id end
+			if id:find(E.search,1,true) and V.visible(defs()[id]) then o[#o+1]=id end
 		end
 		return o,categories(),nil
 	end
@@ -145,7 +145,7 @@ local function palette()
 	if not c then c=cats[1]; E.cat[E.kind]=c end
 	local o={}
 	for _,id in ipairs(E.kind=="Tiles" and R.tileList or R.npcList) do
-		if category(defs()[id])==c then o[#o+1]=id end
+		if category(defs()[id])==c and V.visible(defs()[id]) then o[#o+1]=id end
 	end
 	return o,cats,c
 end
@@ -876,6 +876,9 @@ function E.draw()
 		local d=R.npcs[e.id]
 		if d then
 			local x,y=e.x*16,e.y*16
+			if d.kind=="map_path" or d.kind=="map_level" or d.kind=="map_start" then
+				g.setColor(1,0.9,0.5,0.35); g.circle("line",x+8,y+8,8); g.setColor(1,1,1)
+			end
 			if d.kind=="node" then
 				local n=(d.camtrack and "cam:" or "")..(e.p.path or "")
 				if last[n] then g.line(last[n][1],last[n][2],x+8,y+8) end
@@ -1036,6 +1039,10 @@ function E.draw()
 	local status=("%s%s  sec %d/%d  x %d y %d  %s  %s"):format(E.name,E.dirty and "*" or "",E.sec,#L.sections,floor(x),floor(y),E.paste and "Paste" or E.tool,E.msg)
 	g.setColor(0,0,0,0.65); E.statusW=g.getFont():getWidth(status)+16; g.rectangle("fill",0,32,E.statusW,20)
 	g.setColor(1,1,1); g.print(status,8,35)
+	local world=V.mode=="world"
+	g.setColor(world and {0.15,0.6,0.25,0.95} or {0.2,0.35,0.75,0.95}); g.rectangle("fill",0,52,132,18)
+	g.setColor(1,1,1); g.printf(world and "WORLD MODE" or "LEVEL MODE",0,54,132,"center")
+	if world then g.setColor(0.2,0.9,0.4); g.rectangle("line",1,33,w-2,h-34); g.setColor(1,1,1) end
 	if E.help then
 		g.setColor(0,0,0,0.93); g.rectangle("fill",30,60,w-60,#HELP*22+24)
 		g.setColor(1,1,1)

@@ -24,7 +24,7 @@ items=tileset_overworld:tile_006,tileset_overworld:tile_007,tileset_overworld:ti
 items=
 
 [objects]
-tab_count=7
+tab_count=8
 tab_1=SMB
 tab_2=SMB2
 tab_3=SMB3
@@ -32,6 +32,7 @@ tab_4=SMW
 tab_5=Misc.
 tab_6=Adv.
 tab_7=New Tab 1
+tab_8=World
 
 [objects_tab_1]
 section_count=11
@@ -122,17 +123,28 @@ section_1=Custom
 [objects_tab_7_section_1]
 items=
 
+[objects_tab_8]
+section_count=2
+section_1=Map
+section_2=Shared and vegetables
+
+[objects_tab_8_section_1]
+items=player_world_path,map_start,map_level,map_roamer
+
+[objects_tab_8_section_2]
+items=color_switch,color_block,shared_relay,root_crop,turnip,beet
+
 [window_tiles]
-x=561
-y=334
+x=864
+y=348
 w=861
 h=456
 open=false
 
 [window_objects]
-x=1299
-y=303
+x=634
+y=299
 w=590
 h=450
-open=false
+open=true
 

@@ -11,14 +11,12 @@ bg=bg_overworld
 width=122
 height=21
 autoscroll=nil
-autoscroll=nil
-y=nil
+autoscroll_y=0
 free=0
 t 22 11 tileset_quiestion:tile_question
 t 20 14 tileset_overworld:tile_133
 t 21 14 tileset_overworld:tile_134
 t 23 14 tileset_overworld:tile_052
-t 18 15 tileset_overworld:tile_133
 t 19 15 tileset_overworld:tile_134
 t 20 15 tileset_overworld:tile_137
 t 21 15 tileset_overworld:tile_168
@@ -169,5 +167,8 @@ t 36 20 tileset_overworld:tile_019
 t 37 20 tileset_overworld:tile_019
 t 38 20 tileset_overworld:tile_019
 t 39 20 tileset_overworld:tile_019
+n 14 16 lantern_newt 
+n 15 13 coin 
+n 18 13 glow 
 q 368.000 256.000 384.000 272.000 accel=1;alpha=0;axis=free;bounce=0;collision=auto;color=255,190,72;conveyor=0;damage=0;enabled=1;friction=1;ice=0;one_way=1;slope_gravity=1;solid=1;thickness=2;visible=1
 q 256.000 272.000 352.000 224.000 accel=1;alpha=1;axis=free;bounce=0;collision=auto;color=255,190,72;conveyor=0;damage=0;enabled=1;friction=1;ice=0;one_way=1;slope_gravity=1;solid=1;thickness=2;visible=1

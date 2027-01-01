@@ -1,0 +1,9 @@
+image=berry.png
+category=items
+kind=prop
+ai=still
+grabbable=1
+hold=front
+on_hit_self=bounce
+on_land=rest
+props=on_touched,on_killed,on_hit_self,on_land

@@ -2,7 +2,7 @@
 local R,V,O=require("src.res"),require("src.level"),require("src.options")
 local B={sel=1,top=0,msg=""}
 local ROW=26
-local BUTTONS={{"Edit","return"},{"New","n"},{"Duplicate","d"},{"Rename","r"},{"Delete","delete"},{"Title","escape"}}
+local BUTTONS={{"Edit","return"},{"New","n"},{"Duplicate","d"},{"Rename","r"},{"Delete","delete"},{"Levels/Worlds","tab"},{"Title","escape"}}
 local function info()
 	local n=B.list[B.sel]
 	B.level=n and V.load(n) or nil
@@ -39,7 +39,11 @@ function B.key(k)
 
 	local n=B.list[B.sel]
 
-	if O.matches("browser_up",k) or O.matches("browser_down",k) then
+	if k=="tab" then
+		V.mode=V.mode=="world" and "level" or "world"
+		B.sel,B.top=1,0
+		B.open()
+	elseif O.matches("browser_up",k) or O.matches("browser_down",k) then
 		local d=O.matches("browser_up",k) and -1 or 1
 		B.sel=(B.sel-1+d)%math.max(1,#B.list)+1
 		info()
@@ -48,7 +52,7 @@ function B.key(k)
 	elseif O.matches("browser_back",k) then
 		return "title"
 	elseif O.matches("browser_new",k) then
-		ask("New level file name",free(),function(v)
+		ask(V.mode=="world" and "New world file name" or "New level file name",free(),function(v)
 			if valid(v) then local L=V.parse(""); L.name=v; V.save(L,v); B.open(v) end
 		end)
 	elseif O.matches("browser_duplicate",k) and n then
@@ -83,7 +87,8 @@ function B.mouse(x,y,b)
 	local h=love.graphics.getHeight()
 	if y>=h-40 then
 		local t=BUTTONS[math.floor(x/(love.graphics.getWidth()/#BUTTONS))+1]
-		if t then
+		if t and t[2]=="tab" then return B.key("tab") end
+	if t then
 	local actions={
 		Edit="browser_select",
 		New="browser_new",
@@ -131,7 +136,7 @@ function B.draw()
 	local g=love.graphics
 	local w,h=g.getDimensions()
 	g.clear(0.09,0.09,0.13)
-	g.setColor(1,1,1); g.print("LEVEL BROWSER   (arrows, Enter edit, N new, D copy, R rename, Del, Esc)",12,12)
+	g.setColor(1,1,1); g.print((V.mode=="world" and "WORLD BROWSER (assets/worlds)" or "LEVEL BROWSER (assets/levels)").."   Tab: switch   arrows, Enter edit, N new, D copy, R rename, Del, Esc",12,12)
 	local n=visible()
 	if B.sel<=B.top then B.top=B.sel-1 elseif B.sel>B.top+n and B.input==nil then B.top=B.sel-n end
 	for i=B.top+1,math.min(#B.list,B.top+n) do
@@ -149,7 +154,7 @@ function B.draw()
 			g.setColor(1,1,1); g.print(("Section %d  %dx%d  %s"):format(i,S.width,S.height,tostring(S.music)),240,y)
 			y=y+18+preview(S,240,y+18,w-256,math.min(110,h-y-70))+10
 		end
-	else g.print("No levels yet. Press N.",240,44) end
+	else g.print("Nothing here yet. Press N.",240,44) end
 	g.setColor(1,0.8,0.3); g.print(B.msg,12,h-60)
 	local bw=w/#BUTTONS
 	for i,t in ipairs(BUTTONS) do

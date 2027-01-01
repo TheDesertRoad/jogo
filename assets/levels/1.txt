@@ -11,8 +11,7 @@ bg=hills
 width=150
 height=24
 autoscroll=0
-autoscroll=0
-y=nil
+autoscroll_y=0
 free=0
 t 71 13 meadow:coin
 t 72 13 meadow:coin
@@ -62,8 +61,64 @@ t 132 20 meadow:ground
 t 133 20 meadow:ground
 t 134 20 meadow:ground
 t 135 20 meadow:ground
+t 0 21 tileset_overworld:tile_003
+t 1 21 tileset_overworld:tile_003
+t 2 21 tileset_overworld:tile_003
+t 3 21 tileset_overworld:tile_003
+t 4 21 tileset_overworld:tile_003
+t 5 21 tileset_overworld:tile_003
+t 6 21 tileset_overworld:tile_003
+t 7 21 tileset_overworld:tile_003
+t 8 21 tileset_overworld:tile_003
+t 9 21 tileset_overworld:tile_003
+t 10 21 tileset_overworld:tile_003
+t 11 21 tileset_overworld:tile_003
+t 12 21 tileset_overworld:tile_003
+t 13 21 tileset_overworld:tile_003
+t 14 21 tileset_overworld:tile_003
+t 15 21 tileset_overworld:tile_003
+t 16 21 tileset_overworld:tile_003
+t 17 21 tileset_overworld:tile_003
+t 18 21 tileset_overworld:tile_003
+t 19 21 tileset_overworld:tile_003
+t 20 21 tileset_overworld:tile_003
+t 21 21 tileset_overworld:tile_003
+t 22 21 tileset_overworld:tile_003
 t 30 21 meadow:pipe
 t 46 21 meadow:pipe
+t 49 21 tileset_overworld:tile_003
+t 50 21 tileset_overworld:tile_003
+t 51 21 tileset_overworld:tile_003
+t 52 21 tileset_overworld:tile_003
+t 53 21 tileset_overworld:tile_003
+t 54 21 tileset_overworld:tile_003
+t 55 21 tileset_overworld:tile_003
+t 56 21 tileset_overworld:tile_003
+t 57 21 tileset_overworld:tile_003
+t 58 21 tileset_overworld:tile_003
+t 59 21 tileset_overworld:tile_003
+t 60 21 tileset_overworld:tile_003
+t 61 21 tileset_overworld:tile_003
+t 62 21 tileset_overworld:tile_003
+t 63 21 tileset_overworld:tile_003
+t 64 21 tileset_overworld:tile_003
+t 85 21 tileset_overworld:tile_003
+t 86 21 tileset_overworld:tile_003
+t 87 21 tileset_overworld:tile_003
+t 88 21 tileset_overworld:tile_003
+t 89 21 tileset_overworld:tile_003
+t 90 21 tileset_overworld:tile_003
+t 91 21 tileset_overworld:tile_003
+t 92 21 tileset_overworld:tile_003
+t 93 21 tileset_overworld:tile_003
+t 105 21 tileset_overworld:tile_003
+t 106 21 tileset_overworld:tile_003
+t 107 21 tileset_overworld:tile_003
+t 108 21 tileset_overworld:tile_003
+t 109 21 tileset_overworld:tile_003
+t 110 21 tileset_overworld:tile_003
+t 111 21 tileset_overworld:tile_003
+t 112 21 tileset_overworld:tile_003
 t 129 21 meadow:ground
 t 130 21 meadow:ground
 t 131 21 meadow:ground
@@ -94,33 +149,33 @@ t 19 22 meadow:ground
 t 20 22 meadow:ground
 t 21 22 meadow:ground
 t 22 22 meadow:ground
-t 23 22 meadow:ground
-t 24 22 meadow:ground
-t 25 22 meadow:ground
-t 26 22 meadow:ground
-t 27 22 meadow:ground
-t 28 22 meadow:ground
-t 29 22 meadow:ground
-t 30 22 meadow:ground
-t 31 22 meadow:ground
-t 32 22 meadow:ground
-t 33 22 meadow:ground
-t 34 22 meadow:ground
-t 35 22 meadow:ground
-t 36 22 meadow:ground
-t 37 22 meadow:ground
-t 38 22 meadow:ground
-t 39 22 meadow:ground
-t 40 22 meadow:ground
-t 41 22 meadow:ground
-t 42 22 meadow:ground
-t 43 22 meadow:ground
-t 44 22 meadow:ground
-t 45 22 meadow:ground
-t 46 22 meadow:ground
-t 47 22 meadow:ground
-t 48 22 meadow:ground
-t 49 22 meadow:ground
+t 23 22 tileset_overworld:tile_003
+t 24 22 tileset_overworld:tile_003
+t 25 22 tileset_overworld:tile_003
+t 26 22 tileset_overworld:tile_003
+t 27 22 tileset_overworld:tile_003
+t 28 22 tileset_overworld:tile_003
+t 29 22 tileset_overworld:tile_003
+t 30 22 tileset_overworld:tile_003
+t 31 22 tileset_overworld:tile_003
+t 32 22 tileset_overworld:tile_003
+t 33 22 tileset_overworld:tile_003
+t 34 22 tileset_overworld:tile_003
+t 35 22 tileset_overworld:tile_003
+t 36 22 tileset_overworld:tile_003
+t 37 22 tileset_overworld:tile_003
+t 38 22 tileset_overworld:tile_003
+t 39 22 tileset_overworld:tile_003
+t 40 22 tileset_overworld:tile_003
+t 41 22 tileset_overworld:tile_003
+t 42 22 tileset_overworld:tile_003
+t 43 22 tileset_overworld:tile_003
+t 44 22 tileset_overworld:tile_003
+t 45 22 tileset_overworld:tile_003
+t 46 22 tileset_overworld:tile_003
+t 47 22 tileset_overworld:tile_003
+t 48 22 tileset_overworld:tile_003
+t 49 22 tileset_overworld:tile_003
 t 50 22 meadow:ground
 t 51 22 meadow:ground
 t 52 22 meadow:ground
@@ -135,28 +190,28 @@ t 60 22 meadow:ground
 t 61 22 meadow:ground
 t 62 22 meadow:ground
 t 63 22 meadow:ground
-t 64 22 meadow:ground
-t 65 22 meadow:ground
-t 66 22 meadow:ground
-t 67 22 meadow:ground
-t 68 22 meadow:ground
-t 69 22 meadow:ground
-t 70 22 meadow:ground
-t 71 22 meadow:ground
-t 72 22 meadow:ground
-t 73 22 meadow:ground
-t 74 22 meadow:ground
-t 75 22 meadow:ground
-t 76 22 meadow:ground
-t 77 22 meadow:ground
-t 78 22 meadow:ground
-t 79 22 meadow:ground
-t 80 22 meadow:ground
-t 81 22 meadow:ground
-t 82 22 meadow:ground
-t 83 22 meadow:ground
-t 84 22 meadow:ground
-t 85 22 meadow:ground
+t 64 22 tileset_overworld:tile_003
+t 65 22 tileset_overworld:tile_003
+t 66 22 tileset_overworld:tile_003
+t 67 22 tileset_overworld:tile_003
+t 68 22 tileset_overworld:tile_003
+t 69 22 tileset_overworld:tile_003
+t 70 22 tileset_overworld:tile_003
+t 71 22 tileset_overworld:tile_003
+t 72 22 tileset_overworld:tile_003
+t 73 22 tileset_overworld:tile_003
+t 74 22 tileset_overworld:tile_003
+t 75 22 tileset_overworld:tile_003
+t 76 22 tileset_overworld:tile_003
+t 77 22 tileset_overworld:tile_003
+t 78 22 tileset_overworld:tile_003
+t 79 22 tileset_overworld:tile_003
+t 80 22 tileset_overworld:tile_003
+t 81 22 tileset_overworld:tile_003
+t 82 22 tileset_overworld:tile_003
+t 83 22 tileset_overworld:tile_003
+t 84 22 tileset_overworld:tile_003
+t 85 22 tileset_overworld:tile_003
 t 86 22 meadow:ground
 t 87 22 meadow:ground
 t 88 22 meadow:watertop
@@ -164,63 +219,63 @@ t 89 22 meadow:watertop
 t 90 22 meadow:watertop
 t 91 22 meadow:ground
 t 92 22 meadow:ground
-t 93 22 meadow:ground
-t 94 22 meadow:ground
-t 95 22 meadow:ground
-t 96 22 meadow:ground
-t 97 22 meadow:ground
-t 98 22 meadow:ground
-t 99 22 meadow:ground
-t 100 22 meadow:ground
-t 101 22 meadow:ground
-t 102 22 meadow:ground
-t 103 22 meadow:ground
-t 104 22 meadow:ground
-t 105 22 meadow:ground
+t 93 22 tileset_overworld:tile_003
+t 94 22 tileset_overworld:tile_003
+t 95 22 tileset_overworld:tile_003
+t 96 22 tileset_overworld:tile_003
+t 97 22 tileset_overworld:tile_003
+t 98 22 tileset_overworld:tile_003
+t 99 22 tileset_overworld:tile_003
+t 100 22 tileset_overworld:tile_003
+t 101 22 tileset_overworld:tile_003
+t 102 22 tileset_overworld:tile_003
+t 103 22 tileset_overworld:tile_003
+t 104 22 tileset_overworld:tile_003
+t 105 22 tileset_overworld:tile_003
 t 106 22 meadow:ground
 t 107 22 meadow:ground
 t 108 22 meadow:ground
 t 109 22 meadow:ground
 t 110 22 meadow:ground
 t 111 22 meadow:ground
-t 112 22 meadow:ground
-t 113 22 meadow:ground
-t 114 22 meadow:ground
-t 115 22 meadow:ground
-t 116 22 meadow:ground
-t 117 22 meadow:ground
-t 118 22 meadow:ground
-t 119 22 meadow:ground
-t 120 22 meadow:ground
-t 121 22 meadow:ground
-t 122 22 meadow:ground
-t 123 22 meadow:ground
-t 124 22 meadow:ground
-t 125 22 meadow:ground
-t 126 22 meadow:ground
-t 127 22 meadow:ground
-t 128 22 meadow:ground
-t 129 22 meadow:ground
-t 130 22 meadow:ground
-t 131 22 meadow:ground
-t 132 22 meadow:ground
-t 133 22 meadow:ground
-t 134 22 meadow:ground
-t 135 22 meadow:ground
-t 136 22 meadow:ground
-t 137 22 meadow:ground
-t 138 22 meadow:ground
-t 139 22 meadow:ground
-t 140 22 meadow:ground
-t 141 22 meadow:ground
-t 142 22 meadow:ground
-t 143 22 meadow:ground
-t 144 22 meadow:ground
-t 145 22 meadow:ground
-t 146 22 meadow:ground
-t 147 22 meadow:ground
-t 148 22 meadow:ground
-t 149 22 meadow:ground
+t 112 22 tileset_overworld:tile_003
+t 113 22 tileset_overworld:tile_003
+t 114 22 tileset_overworld:tile_003
+t 115 22 tileset_overworld:tile_003
+t 116 22 tileset_overworld:tile_003
+t 117 22 tileset_overworld:tile_003
+t 118 22 tileset_overworld:tile_003
+t 119 22 tileset_overworld:tile_003
+t 120 22 tileset_overworld:tile_003
+t 121 22 tileset_overworld:tile_003
+t 122 22 tileset_overworld:tile_003
+t 123 22 tileset_overworld:tile_003
+t 124 22 tileset_overworld:tile_003
+t 125 22 tileset_overworld:tile_003
+t 126 22 tileset_overworld:tile_003
+t 127 22 tileset_overworld:tile_003
+t 128 22 tileset_overworld:tile_003
+t 129 22 tileset_overworld:tile_003
+t 130 22 tileset_overworld:tile_003
+t 131 22 tileset_overworld:tile_003
+t 132 22 tileset_overworld:tile_003
+t 133 22 tileset_overworld:tile_003
+t 134 22 tileset_overworld:tile_003
+t 135 22 tileset_overworld:tile_003
+t 136 22 tileset_overworld:tile_003
+t 137 22 tileset_overworld:tile_003
+t 138 22 tileset_overworld:tile_003
+t 139 22 tileset_overworld:tile_003
+t 140 22 tileset_overworld:tile_003
+t 141 22 tileset_overworld:tile_003
+t 142 22 tileset_overworld:tile_003
+t 143 22 tileset_overworld:tile_003
+t 144 22 tileset_overworld:tile_003
+t 145 22 tileset_overworld:tile_003
+t 146 22 tileset_overworld:tile_003
+t 147 22 tileset_overworld:tile_003
+t 148 22 tileset_overworld:tile_003
+t 149 22 tileset_overworld:tile_003
 t 0 23 meadow:ground
 t 1 23 meadow:ground
 t 2 23 meadow:ground
@@ -392,26 +447,26 @@ n 102 18 coin
 n 104 18 pepper 
 n 106 18 coin 
 n 113 18 heart 
-n 30 19 trigger_warp tw=1;name=bomusto;target=bonus
-n 34 21 trigger_warp name=back;key=none;target=none
+n 30 19 trigger_warp name=bomusto;target=bonus;tw=1
+n 34 21 trigger_warp key=none;target=none;name=back
 n 54 20 path_node path=lift
 n 58 20 path_node path=lift
 n 54 20 platform speed=30;path=lift
 n 82 17 path_node path=ring
 n 86 15 path_node path=ring
 n 90 17 path_node path=ring
-n 83 17 coin speed=50;loop=1;path=ring
-n 86 18 coin speed=35;loop=1;path=ring
-n 55 22 trigger_swim tw=2;th=2
-n 88 22 trigger_swim tw=3;th=2
+n 83 17 coin path=ring;speed=50;loop=1
+n 86 18 coin path=ring;speed=35;loop=1
+n 55 22 trigger_swim th=2;tw=2
+n 88 22 trigger_swim th=2;tw=3
+n 0 0 glow 
 [section]
 music=cave
 bg=cavern
 width=32
 height=15
 autoscroll=0
-autoscroll=0
-y=nil
+autoscroll_y=0
 free=0
 t 8 9 cave:ledge
 t 9 9 cave:ledge
@@ -501,8 +556,8 @@ t 28 14 cave:ground
 t 29 14 cave:ground
 t 30 14 cave:ground
 t 31 14 cave:ground
-n 2 11 trigger_warp name=bonus;key=none;target=none
-n 28 12 trigger_warp key=none;target=back
+n 2 11 trigger_warp key=none;target=none;name=bonus
+n 28 12 trigger_warp target=back;key=none
 n 9 8 coin 
 n 10 8 coin 
 n 11 8 coin 

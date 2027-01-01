@@ -1,0 +1,10 @@
+image=mallet_hood.png
+category=world
+mode=world
+kind=map_roamer
+ai=still
+; level played when the walker and this enemy meet. every=2 moves once every 2 player moves.
+level=1
+speed=48
+every=1
+props=name,level,every,speed,unlock,requires

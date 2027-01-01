@@ -1,0 +1,10 @@
+image=root_crop.png
+category=items
+kind=prop
+ai=still
+grabbable=1
+hold=front
+on_hit_self=bounce
+on_land=rest
+tint=255,200,255
+props=on_touched,on_killed,on_hit_self,on_land

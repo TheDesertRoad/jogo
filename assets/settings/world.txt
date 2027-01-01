@@ -1,0 +1,16 @@
+; World map settings. The walker (what you move on the map) is assets/player/world.txt.
+; start_world: world opened by Enter on the title screen. Empty = start with levels, as before.
+start_world=1
+autosave=1
+; how far (in tiles) an arrow key searches for the next player_world_path
+reach=1
+; 1 = from an unbeaten level you can only walk back the way you came
+block_uncleared=1
+show_paths=1
+path_color=250,230,160
+locked_color=120,120,120
+cleared_color=90,220,120
+color_red=255,90,90
+color_blue=90,140,255
+color_yellow=255,220,70
+color_green=90,220,110
