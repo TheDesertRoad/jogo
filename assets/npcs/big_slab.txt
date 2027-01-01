@@ -18,7 +18,7 @@ down_time=1.7
 wake_time=0.6
 recover_time=0.5
 category=enemies
-props=speed,range,hp,size,damage,twirl_pound,attack_delay,fall_time,down_time,recover_time,on_killed,on_touched,on_start
+props=speed,range,hp,size,damage,twirl_pound,attack_delay,fall_time,down_time,recover_time,on_killed,on_touched,on_start,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
 sound_stomp=stomp

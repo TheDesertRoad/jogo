@@ -4,7 +4,7 @@ effect=form
 form=shell
 small_item=berry
 ai=still
-props=
+props=kick_speed,shell_speed,shell_wall_bounce,edge_turn,throw_speed,throw_lift,throw_charge_time,throw_charge_speed,throw_charge_lift,throw_grace,throw_hits,throw_enemy_bounce,throw_hit_lift,throw_bounces,throw_wall_bounce,throw_ground_bounce,throw_breaks
 category=items
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---

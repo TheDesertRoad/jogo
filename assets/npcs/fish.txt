@@ -10,7 +10,7 @@ wave=10
 stomp=hurt
 score=200
 damage=1
-props=on_killed,on_bounce,on_start,on_timer,timer,on_touched,on_killedplayer,speed,ai,damage,loop,count
+props=on_killed,on_bounce,on_start,on_timer,timer,on_touched,on_killedplayer,speed,ai,damage,loop,count,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
 
 category=enemies
 

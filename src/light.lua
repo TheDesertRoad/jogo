@@ -202,7 +202,14 @@ function L.emitter(list,x,y,get)
 		elseif k=="color" then return get("light_color") or "255,200,120"
 		elseif k=="brightness" then return get("light_brightness") or 0.9
 		elseif k=="flicker" then return get("light_flicker") or 0
-		elseif k=="shadows" then return get("light_shadows") or 0 end
+		elseif k=="shadows" then return get("light_shadows") or 0
+		elseif k=="spot" then return get("light_spot") or get("spot") or 0
+		elseif k=="angle" then return get("light_angle") or get("angle") or 90
+		elseif k=="cone" then return get("light_cone") or get("cone") or 50
+		elseif k=="sweep" then return get("light_sweep") or get("sweep") or 0
+		elseif k=="sweep_speed" then return get("light_sweep_speed") or get("sweep_speed") or 1
+		elseif k=="soft" then return get("light_soft") or get("soft") or 0.8
+		elseif k=="pulse" then return get("light_pulse") or get("pulse") or 0 end
 		return nil
 	end}
 end

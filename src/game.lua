@@ -130,6 +130,10 @@ end
 
 local function playerState()
 	if not P then return "idle" end
+	if G.state=="world" then
+		if G.worldPlayerState then return G.worldPlayerState end
+		return (abs(P.vx or 0)>5 or abs(P.vy or 0)>5) and "world_walk" or "world_idle"
+	end
 	if P.dying or G.state=="dead" then return "die" end
 
 	if P.warp then
@@ -172,6 +176,11 @@ end
 if abs(P.vx)>walkSpeed+5 then return "run" end
 	if abs(P.vx)>5 then return "walk" end
 	return "idle"
+end
+
+function G.setWorldPlayerState(name)
+	local allowed={world_idle=true,world_walk=true,world_turn=true,world_enter=true,world_exit=true}
+	G.worldPlayerState=allowed[name] and name or nil
 end
 
 local function syncPlayerState(dt)
@@ -299,6 +308,8 @@ local function playerSprite(f,state)
 	local fallback={
 		idle=f.idle or f.walk or "0",
 		walk=f.walk or f.idle or "0",
+		world_idle=f.world_idle or f.idle or f.walk or "0",
+		world_walk=f.world_walk or f.walk or f.idle or "0",
 		run=f.run or f.walk or "0",
 		run_turn=f.run_turn or f.run or f.walk or "0",
 		crouch=f.crouch or f.idle or "0",

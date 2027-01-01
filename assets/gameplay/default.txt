@@ -63,6 +63,17 @@ fire_cooldown=0.5
 ; Mount settings can override jump, flutter, tongue, speed and abilities.
 
 ; Rewards: entity=id or any count=n give=life | coins=10 | score=5000 | star=8 | form=ember | ability=wings | spawn=berry
+; Better platforming/throwing tuning (editable).
+air_accel=150
+air_speed_multiplier=1.04
+jump_hold_gravity_scale=0.45
+jump_release_scale=0.48
+throw_charge_time=0.65
+throw_charge_speed=85
+throw_charge_lift=55
+freeze_duration_scale=1
+freeze_thaw_grace=0.18
+
 [eat_reward_snack]
 entity=grub
 count=3
@@ -79,6 +90,7 @@ give=life=1
 message=All 3 star coins!
 
 [game]
+world=overworld
 lives=3
 coins_per_life=100
 timer_rate=2.5

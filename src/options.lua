@@ -12,6 +12,7 @@ local BINDINGS={
 	{"twirl","Game: Twirl / dismount","a"},
 
 	{"global_editor","Global: Open editor","f1"},
+	{"global_world_editor","Global: Open world editor","f2"},
 	{"global_reload","Global: Reload assets","f5"},
 	{"global_options","Global: Open options","o"},
 	{"global_start","Global: Start game","return"},

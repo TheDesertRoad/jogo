@@ -15,7 +15,7 @@ inflate_size=2
 inflate_rate=2.5
 category=enemies
 breath_interval=0.12
-props=speed,size,inflate_size,inflate_rate,breath_interval,damage,on_killed,on_touched,on_start
+props=speed,size,inflate_size,inflate_rate,breath_interval,damage,on_killed,on_touched,on_start,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
 sound_stomp=stomp

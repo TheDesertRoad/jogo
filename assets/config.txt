@@ -111,4 +111,5 @@ water_default=assets/water/default.txt
 lighting=assets/lighting.txt
 level_defaults=assets/settings/level.txt
 levels_dir=assets/levels
+worlds_dir=assets/worlds
 player_master=assets/player/mario.txt

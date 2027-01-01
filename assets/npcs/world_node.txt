@@ -1,0 +1,8 @@
+; World-map level node. Reuses the editor's normal Objects palette and inspector.
+image=camera_track.png
+kind=node
+category=objects
+world_node=1
+level=1
+unlock=none
+props=level,unlock,required,hidden,order,path

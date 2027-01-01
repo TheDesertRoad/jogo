@@ -14,7 +14,7 @@ stomp=hurt
 light_radius=40
 light_color=255,120,40
 category=enemies
-props=speed,radius,damage,on_killed,on_touched,on_start
+props=speed,radius,damage,on_killed,on_touched,on_start,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
 sound_stomp=stomp

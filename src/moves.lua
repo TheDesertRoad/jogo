@@ -359,17 +359,19 @@ end
 	P.buffer=max(0,P.buffer-dt)
 	if P.lock and P.lock>0 then P.lock=P.lock-dt; P.vx=P.lockvx end
 
-	-- SMBX's jump-height control: while the relevant button remains held,
-	-- the initial upward velocity is sustained for 20 frames (14 for spin).
+	-- Variable-height jump: gravity is softened during the configured hold
+	-- window; releasing early trims upward speed instead of pinning velocity.
 	if P.jumpHold and P.jumpHold>0 then
 		local held=P.jumpHoldKey=="twirl"
 			and W.twirlHeld()
 			or P.jumpHoldKey=="jump" and W.held("jump")
-		if held then
-			P.vy=(P.jumpVelocity or -phys.jump)+(phys.gravity or 900)*dt
+		if held and P.vy<0 then
+			P.vy=P.vy+(phys.gravity or 900)*(opt("jump_hold_gravity_scale") or 0.45)*dt
 			P.jumpHold=max(0,P.jumpHold-dt)
 		else
+			if P.vy<0 then P.vy=P.vy*(opt("jump_release_scale") or 0.48) end
 			P.jumpHold=0
+			P.jumpHoldKey=nil
 		end
 	end
 

@@ -13,7 +13,7 @@ angry_multiplier=1.8
 charge=60
 range=80
 category=enemies
-props=speed,range,hp,angry_multiplier,damage,on_killed,on_touched,on_start
+props=speed,range,hp,angry_multiplier,damage,on_killed,on_touched,on_start,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
 sound_stomp=stomp

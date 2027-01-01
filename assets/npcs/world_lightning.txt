@@ -1,0 +1,23 @@
+; Periodic world-map lightning flash. Can also be activated by a named input.
+image=player.png
+image_path=assets/player/player.png
+frame_w=16
+frame_h=16
+frames=1
+fps=1
+w=16
+h=16
+kind=trigger
+category=world
+action=lightning
+tw=54
+th=30
+every=7
+duration=0.16
+flash_color=210,225,255
+flash_alpha=0.62
+amplitude=1.5
+frequency=28
+auto_touch=0
+props=action,every,duration,flash_color,flash_alpha,amplitude,frequency,sound,once,tw,th
+inputs=enable,disable,toggle,activate,kill,set,setstate

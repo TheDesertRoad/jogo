@@ -1,0 +1,52 @@
+; WORLD MAP - editable TXT. Coordinates are in 16px tiles.
+world_name=New world
+world_start_node=start
+world_player_x=4
+world_player_y=4
+world_grid=16
+world_zoom=2
+world_show_grid=1
+world_show_minimap=1
+world_wrap_x=0
+world_wrap_y=0
+name=New world
+next=
+rules=default
+time=400
+start=1
+sx=2
+sy=11
+[section]
+music=Overworld
+bg=bg_overworld
+width=80
+height=45
+autoscroll=0
+autoscroll_y=0
+free=0
+n 2 11 world_node level=1;unlock=none;path=track1
+n 6 15 world_node level=1;unlock=none;path=track1
+n 7 15 world_node level=1;unlock=none;path=track1
+n 21 10 world_node level=1;unlock=none;path=track1
+n 31 10 world_node level=1;unlock=none;path=track1
+n 31 11 world_node level=1;unlock=none;path=track1
+n 32 11 world_node level=1;unlock=none;path=track1
+n 35 17 world_node level=1;unlock=none;path=track1
+n 35 18 world_node level=1;unlock=none;path=track1
+n 31 20 world_node level=1;unlock=none;path=track1
+n 30 20 world_node level=1;unlock=none;path=track1
+n 30 21 world_node level=1;unlock=none;path=track1
+n 29 21 world_node level=1;unlock=none;path=track1
+n 28 21 world_node level=1;unlock=none;path=track1
+n 27 21 world_node level=1;unlock=none;path=track1
+n 26 21 world_node level=1;unlock=none;path=track1
+n 25 21 world_node level=1;unlock=none;path=track1
+n 24 21 world_node level=1;unlock=none;path=track1
+n 23 21 world_node level=1;unlock=none;path=track1
+n 22 21 world_node level=1;unlock=none;path=track1
+n 21 20 world_node level=1;unlock=none;path=track1
+n 20 20 world_node level=1;unlock=none;path=track1
+n 19 20 world_node level=1;unlock=none;path=track1
+n 18 20 world_node level=1;unlock=none;path=track1
+n 17 19 world_node level=1;unlock=none;path=track1
+n 17 18 world_node level=1;unlock=none;path=track1

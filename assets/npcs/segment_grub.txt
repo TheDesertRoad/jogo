@@ -14,7 +14,7 @@ fireproof=1
 category=enemies
 segment_sprites=barrel
 angry_segment_sprites=segment_grub@2,segment_grub@1,segment_grub@2,segment_grub@1
-props=speed,segments,damage,angry_speed,angry_tint,segment_sprites,angry_segment_sprites,on_killed,on_touched,on_start
+props=speed,segments,damage,angry_speed,angry_tint,segment_sprites,angry_segment_sprites,on_killed,on_touched,on_start,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
 angry_speed=65
 angry_tint=255,70,60
 

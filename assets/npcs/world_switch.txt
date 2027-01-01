@@ -1,0 +1,25 @@
+; Example world-map color switch. It reuses the project's existing player sprite.
+image=player.png
+image_path=assets/player/player.png
+frame_w=16
+frame_h=16
+frames=1
+fps=1
+w=16
+h=16
+kind=prop
+category=world
+ai=still
+action=color_switch
+props=action,color,switch,flag,on_state,off_state,sound,particle,once,world_w,world_h
+inputs=enable,disable,toggle,activate,kill,set,setstate
+sound=activate
+particle=sparkle
+[state_idle]
+animation=0
+[state_on]
+animation=0
+sound=activate
+particle=sparkle
+[state_off]
+animation=0

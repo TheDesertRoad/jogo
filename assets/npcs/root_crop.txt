@@ -3,4 +3,4 @@ category=items
 kind=prop
 ai=still
 grabbable=1
-props=contains,on_killed,on_touched,on_start
+props=contains,on_killed,on_touched,on_start,throw_speed,throw_lift,throw_charge_time,throw_charge_speed,throw_charge_lift,throw_grace,throw_hits,throw_enemy_bounce,throw_hit_lift,throw_bounces,throw_wall_bounce,throw_ground_bounce,throw_breaks

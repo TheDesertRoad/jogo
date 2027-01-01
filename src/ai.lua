@@ -124,11 +124,15 @@ end
 function A.chase(e,dt)
 	local dx,dy=dist(e)
 	local speed=n(e,"speed",25)
-	if dx<n(e,"range",90) and dy<32 then
-		e.vx=toward(e)*n(e,"charge",speed*2.2)
+	local target
+	if dx<n(e,"range",90) and dy<n(e,"notice_height",48) then
+		target=toward(e)*n(e,"charge",speed*2.2)
 	else
-		e.vx=(e.vx>=0 and 1 or -1)*speed
+		target=(e.vx>=0 and 1 or -1)*speed
 	end
+	-- Acceleration and turn damping make pursuers less jittery on tile edges.
+	local accel=n(e,"accel",speed*5)
+	e.vx=e.vx+(target-e.vx)*min(1,accel*dt/max(1,speed))
 	walk(e,dt)
 	if e.hitx and W.prop(e,"breaks")==1 then
 		W.bump(floor((e.x+(e.vx>0 and -2 or e.w+2))/T),floor((e.y+e.h/2)/T))
@@ -1451,6 +1455,54 @@ function A.launcher(e,dt)
 		end
 	else
 		e.hold=0
+	end
+end
+
+-- SMBX-style kicked shells: remain mobile after a wall impact and let
+-- red shells turn at ledges while green shells can fall away.
+function A.shell(e,dt)
+	local gravity=n(e,"gravity",C.v("npc_gravity",900))
+	if not e.kicked then
+		e.vx=0
+		e.vy=min((e.vy or 0)+gravity*dt,n(e,"max_fall",260))
+		W.move(e,dt)
+		return
+	end
+	local speed=n(e,"kick_speed",n(e,"shell_speed",170))
+	if abs(e.vx)<speed*0.6 then e.vx=(e.vx<0 and -1 or 1)*speed end
+	e.vy=min((e.vy or 0)+gravity*dt,n(e,"max_fall",260))
+	local before=e.vx
+	W.move(e,dt)
+	if e.hitx then
+		e.vx=-before*n(e,"shell_wall_bounce",0.85)
+		W.emit(e,"bounce")
+	end
+	if e.ground then
+		local red=tostring(e.d.id or ""):lower():find("red",1,true)~=nil or n(e,"edge_turn",0)==1
+		local dir=e.vx>=0 and 1 or -1
+		local tx=floor((e.x+(dir>0 and e.w or -1))/T)
+		local ty=floor((e.y+e.h+2)/T)
+		if red and not W.blocks(tx,ty,0,e.y+e.h) then e.vx=-before end
+	end
+end
+
+-- Vegetables are reusable thrown props: they settle instead of disappearing
+-- on first ground contact and can be picked up again before their TXT lifetime.
+function A.vegetable(e,dt)
+	e.vy=e.vy or 0
+	if e.landed then
+		e.landTime=(e.landTime or 0)+dt
+		e.vx=e.vx*(1-min(1,n(e,"vegetable_friction",7)*dt))
+		if abs(e.vx)<5 then e.vx=0 end
+		if e.landTime>n(e,"vegetable_life",12) then e.dead=true end
+		return
+	end
+	if not e.ground then
+		e.vy=min(e.vy+n(e,"gravity",900)*dt,n(e,"max_fall",260))
+		W.move(e,dt)
+	else
+		e.vx=e.vx*(1-min(1,n(e,"vegetable_friction",8)*dt))
+		if abs(e.vx)<4 then e.vx=0 end
 	end
 end
 

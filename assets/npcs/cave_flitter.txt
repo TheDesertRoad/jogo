@@ -36,7 +36,7 @@ sound_hang=
 sound_fly=
 sound_return=
 
-props=speed,return_speed,dive_speed,gravity,dive_duration,range,notice_height,damage,perch_image,perch_frame,perch_frames,perch_fps,dive_image,dive_frame,dive_frames,dive_fps,return_image,return_frame,return_frames,return_fps,sound_hang,sound_fly,sound_return,on_perch,on_dive,on_return,on_killed,on_touched,on_start
+props=speed,return_speed,dive_speed,gravity,dive_duration,range,notice_height,damage,perch_image,perch_frame,perch_frames,perch_fps,dive_image,dive_frame,dive_frames,dive_fps,return_image,return_frame,return_frames,return_fps,sound_hang,sound_fly,sound_return,on_perch,on_dive,on_return,on_killed,on_touched,on_start,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
 sound_stomp=stomp

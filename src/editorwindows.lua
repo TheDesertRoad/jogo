@@ -3,7 +3,7 @@ local W={}
 local floor,min,max=math.floor,math.min,math.max
 local function clamp(v,a,b) return max(a,min(b,v)) end
 W.report={x=24,y=54,w=390,h=420,open=false,scroll=0}
-W.level={x=440,y=54,w=340,h=430,open=false,scroll=0}
+W.level={x=440,y=54,w=340,h=520,open=false,scroll=0}
 local function inside(w,x,y) return x>=w.x and x<=w.x+w.w and y>=w.y and y<=w.y+w.h end
 local function fit(w)
  local sw,sh=love.graphics.getDimensions()
@@ -53,9 +53,25 @@ function W.draw(ctx)
   g.setColor(.75,.78,.85); g.print("Click: select · double-click: properties · ×: remove",w.x+10,w.y+w.h-25)
  end
  if W.level.open then
-  local w=W.level; frame(w,"Level & Section Settings")
+  local w=W.level; frame(w,ctx.world and "World & Map Settings" or "Level & Section Settings")
   local l,s=ctx.level,ctx.section
-  local lines={
+  local lines=ctx.world and {
+   {"World name",tostring(l.name or "")},
+   {"Start node",tostring(l.start_node or "start")},
+   {"Player start X",tostring(l.player_x or 4)},
+   {"Player start Y",tostring(l.player_y or 4)},
+   {"Grid size",tostring(l.grid or 16)},
+   {"Wrap X",tostring(l.wrap_x or 0)},
+   {"Wrap Y",tostring(l.wrap_y or 0)},
+   {"Zoom",tostring(l.zoom or 2)},
+   {"Show grid",tostring(l.show_grid or 1)},
+   {"Show minimap",tostring(l.show_minimap or 1)},
+   {"Width",tostring(s.width or 0).." tiles"},
+   {"Height",tostring(s.height or 0).." tiles"},
+   {"Music",tostring(s.music or "")},
+   {"Background",tostring(s.bg or "")},
+   {"Foreground parallax",tostring(s.front_parallax or "")},
+  } or {
    {"Level name",tostring(l.name or "")},
    {"Next level",tostring(l.next or "")},
    {"Time",tostring(l.time or "")},
@@ -118,7 +134,9 @@ function W.mouse(x,y,b,ctx)
      elseif x<w.x+330 then ctx.deleteSection() end
     else
      local idx=floor((y-(yy+37))/25)+1
-     local key=({"name","next","time","rules","_section","width","height","music","bg","front_parallax","autoscroll","autoscroll_y","free"})[idx]
+     local levelKeys={"name","next","time","rules","_section","width","height","music","bg","front_parallax","autoscroll","autoscroll_y","free"}
+     local worldKeys={"name","start_node","player_x","player_y","grid","wrap_x","wrap_y","zoom","show_grid","show_minimap","width","height","music","bg","front_parallax"}
+     local key=(ctx.world and worldKeys or levelKeys)[idx]
      if key and yy+37+(idx-1)*25+22<=w.y+w.h-8 then ctx.edit(key) end
     end
    end
