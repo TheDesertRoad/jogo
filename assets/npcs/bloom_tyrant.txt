@@ -16,7 +16,7 @@ throw_x=80
 throw_y=200
 every=1.2
 quake=1
-props=speed,every,hp,size,shoot,damage,on_killed,on_touched,on_start,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
+props=speed,every,hp,size,shoot,damage,on_killed,on_touched,on_start
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
 sound_stomp=stomp

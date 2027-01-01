@@ -42,13 +42,6 @@ slide_y=17
 slide_frames=1
 twirl_frames=4
 
-world_idle=0
-world_idle_image=player.png
-world_walk_image=player.png
-world_walk=0,1,2,3
-world_idle_fps=4
-world_walk_fps=8
-
 [big]
 w=12
 h=24
@@ -57,13 +50,6 @@ frame_h=24
 walk=0,1
 down=small
 breaks=1
-
-world_idle=0
-world_idle_image=player.png
-world_walk_image=player.png
-world_walk=0,1,2,3
-world_idle_fps=4
-world_walk_fps=8
 
 [ember]
 w=12
@@ -75,13 +61,6 @@ down=big
 breaks=1
 shoot=ember
 tint=255,160,130
-
-world_idle=0
-world_idle_image=player.png
-world_walk_image=player.png
-world_walk=0,1,2,3
-world_idle_fps=4
-world_walk_fps=8
 
 [mega]
 w=22
@@ -102,13 +81,6 @@ speed_scale=1.15
 gravity_scale=1
 jump_scale=1
 
-world_idle=0
-world_idle_image=player.png
-world_walk_image=player.png
-world_walk=0,1,2,3
-world_idle_fps=4
-world_walk_fps=8
-
 [mini]
 w=7
 h=8
@@ -119,13 +91,6 @@ scale=0.55
 gravity_scale=0.55
 jump_scale=0.85
 waterrun=1
-
-world_idle=0
-world_idle_image=player.png
-world_walk_image=player.png
-world_walk=0,1,2,3
-world_idle_fps=4
-world_walk_fps=8
 
 [shell]
 w=12
@@ -139,13 +104,6 @@ shellslide=1
 tint=130,170,255
 
 ; States play their sound and particle when the state begins.
-world_idle=0
-world_idle_image=player.png
-world_walk_image=player.png
-world_walk=0,1,2,3
-world_idle_fps=4
-world_walk_fps=8
-
 [state_jump]
 sound=jump
 particle=dust
@@ -176,13 +134,6 @@ breaks=1
 shoot=iceball
 tint=160,210,255
 
-world_idle=0
-world_idle_image=player.png
-world_walk_image=player.png
-world_walk=0,1,2,3
-world_idle_fps=4
-world_walk_fps=8
-
 [kite]
 w=12
 h=24
@@ -195,13 +146,6 @@ fly=1
 tint=150,230,150
 tail=1
 fly_animation=0,1
-
-world_idle=0
-world_idle_image=player.png
-world_walk_image=player.png
-world_walk=0,1,2,3
-world_idle_fps=4
-world_walk_fps=8
 
 [state_idle]
 
@@ -325,27 +269,3 @@ origin_y=0
 rotation=0
 tint=255,255,255
 alpha=1
-
-; World-map animation states. Each form can override world_idle/world_walk
-; frame lists, frame size, image, fps, tint and offsets independently.
-[state_world_idle]
-image=player.png
-fps=4
-[state_world_walk]
-image=player.png
-fps=8
-[state_world_turn]
-image=player.png
-animation=1,2
-fps=8
-[state_world_enter]
-image=player.png
-animation=0,1,2
-fps=8
-[state_world_exit]
-image=player.png
-animation=2,1,0
-fps=8
-
-; Each form now owns world_idle/world_walk sequences; optional *_image keys
-; let forms use their own dedicated world sprite atlas without changing code.

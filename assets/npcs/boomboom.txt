@@ -31,7 +31,7 @@ impact_shake_time=0.3
 impact_sound=bump
 impact_particle=dust
 
-props=hp,damage,speed,guard_time,windup_time,jump,charge_speed,stunned_time,impact_shake,impact_shake_time,impact_sound,impact_particle,on_touched,on_killed,on_start,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
+props=hp,damage,speed,guard_time,windup_time,jump,charge_speed,stunned_time,impact_shake,impact_shake_time,impact_sound,impact_particle,on_touched,on_killed,on_start
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
 sound_stomp=stomp

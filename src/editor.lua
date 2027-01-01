@@ -2,12 +2,10 @@ local Pick=require("src.picker")
 local Tileset=require("src.tileset")
 local AssetEditor=require("src.asseteditor")
 local R,V,F,I=require("src.res"),require("src.level"),require("src.fx"),require("src.inspector")
-local World=require("src.world")
 local O=require("src.options")
 local LineInspector=require("src.lineinspector")
 local EditorWindows=require("src.editorwindows")
 local E={name="1",sec=1,camx=0,camy=0,page=0,zoom=2,gsize=16,tool="Paint",kind="Tiles",cat={},closed={},undo={},redo={},msg="",side=0,map=true,fx=false}
-local function data() return E.world and World or V end
 local L,S
 local palettePicked
 local preview
@@ -35,15 +33,12 @@ local HELP={
 "F3 new level   PageUp/PageDown previous/next level   Esc level list",
 }
 local W,BOTTOM=0,110
-function E.open(name,kind)
-	E.world=(kind=="world" or (kind==nil and E.world)) or false
+function E.open(name)
 	E.name=name or E.name
-	local D=data()
-	L=D.load(E.name)
+	L=V.load(E.name)
 	S,E.sec,E.camx,E.camy,E.undo,E.redo,E.sel,E.input=L.sections[1],1,0,0,{},{},nil,nil
 	E.selLine,E.lineDraft,E.lineDragging=nil,nil,nil
 	E.paste,E.box,E.drag,E.moving,E.sizing,E.resizing,E.dirty,E.leaving,E.msg=nil,nil,nil,nil,nil,nil,false,false,""
-	if E.world then E.zoom=max(1,min(8,tonumber(L.zoom) or E.zoom)); E.gsize=tonumber(L.grid) or 16; E.map=tonumber(L.show_minimap or 1)~=0 end
 	E.camy=max(0,S.height*16-(love.graphics.getHeight()-BOTTOM-32)/E.zoom)
 	I.close()
 	LineInspector.close()
@@ -71,7 +66,7 @@ end
 function E.drop(file) if Tileset.active then return Tileset.drop(file) end if AssetEditor.isActive() then return AssetEditor.drop(file) end end
 function E.modal() return Tileset.active or AssetEditor.isActive() end
 function E.loaded() return S~=nil end
-function E.save() if not S then return end; data().save(L,E.name); E.msg,E.dirty="Saved",false end
+function E.save() if not S then return end; V.save(L,E.name); E.msg,E.dirty="Saved",false end
 function E.reload()
 	local ok,result=pcall(R.load)
 	if not ok then E.msg="Reload failed: "..tostring(result); return false end
@@ -97,7 +92,7 @@ function E.reload()
 end
 local function snap()
 	E.dirty,E.redo,E.leaving=true,{},false
-	table.insert(E.undo,data().text(L))
+	table.insert(E.undo,V.text(L))
 	if #E.undo>60 then table.remove(E.undo,1) end
 end
 local function section(i)
@@ -107,9 +102,9 @@ local function section(i)
 end
 local function history(from,to)
 	if #from==0 then return end
-	table.insert(to,data().text(L))
+	table.insert(to,V.text(L))
 	local camx,camy=E.camx,E.camy
-	L=data().parse(table.remove(from)); section(min(E.sec,#L.sections))
+	L=V.parse(table.remove(from)); section(min(E.sec,#L.sections))
 	E.camx,E.camy,E.dirty=camx,camy,true
 end
 local function undo() history(E.undo,E.redo) end
@@ -264,7 +259,6 @@ local function put(x,y,erase)
 		local p={}
 		local d=R.npcs[E.npc]
 		if d.kind=="node" then p.path=E.path or "track1" end
-		if d.world_node then p.level=tostring(d.level or "1"); p.unlock=d.unlock or "none" end
 		if d.kind=="trigger" and d.tw then p.tw,p.th=tostring(d.tw),tostring(d.th) end
 		if (E.layer or 0)~=0 then p.layer=tostring(E.layer) end
 		table.insert(S.ents,{x=x,y=y,id=E.npc,p=p})
@@ -474,7 +468,7 @@ function E.mouse(mx,my,b)
 	-- canvas remains live everywhere else, even while these windows stay open.
 	local function windowContext()
 		return {
-			level=L,section=S,sectionIndex=E.sec,registry=R.npcs,world=E.world,
+			level=L,section=S,sectionIndex=E.sec,registry=R.npcs,
 			jump=function(o) E.jump(o) end,
 			inspect=function(o) E.sel=o; E.inspect() end,
 			remove=function(o)
@@ -485,12 +479,10 @@ function E.mouse(mx,my,b)
 				if E.sel==o then E.sel=nil end
 			end,
 			section=function(i) section(max(1,min(#L.sections,i))) end,
-			addSection=function() snap(); table.insert(L.sections,data().section()); section(#L.sections) end,
+			addSection=function() snap(); table.insert(L.sections,V.section()); section(#L.sections) end,
 			deleteSection=function() if #L.sections>1 then snap(); table.remove(L.sections,E.sec); section(max(1,min(E.sec,#L.sections))) end end,
 			edit=function(key)
-				local worldTop={name=true,start_node=true,player_x=true,player_y=true,grid=true,wrap_x=true,wrap_y=true,zoom=true,show_grid=true,show_minimap=true}
-				local obj=(E.world and worldTop[key]) or key=="name" or key=="next" or key=="time" or key=="rules"
-				obj=obj and L or S
+				local obj=(key=="name" or key=="next" or key=="time" or key=="rules") and L or S
 				local prop=key
 				if key=="_section" then return end
 				if key=="width" or key=="height" then
@@ -545,9 +537,9 @@ function E.mouse(mx,my,b)
 		elseif t=="Reload" then E.reload()
 		elseif t=="Save" then E.save()
 		elseif t=="Test" then E.save(); return "test"
-		elseif t=="Grid" then if E.world and b==2 then snap(); L.show_grid=(tonumber(L.show_grid or 1)==0) and 1 or 0; E.dirty=true elseif E.world then snap(); L.grid=cycle({32,16,8,4,2},E.gsize,b==2 and -1 or 1); E.gsize=L.grid else E.gsize=cycle({32,16,8,4,2},E.gsize,b==2 and -1 or 1) end
-		elseif t=="Zoom-" then E.zoom=max(1,E.zoom-1); if E.world then L.zoom=E.zoom; E.dirty=true end
-		elseif t=="Zoom+" then E.zoom=min(8,E.zoom+1); if E.world then L.zoom=E.zoom; E.dirty=true end
+		elseif t=="Grid" then E.gsize=cycle({32,16,8,4,2},E.gsize,b==2 and -1 or 1)
+		elseif t=="Zoom-" then E.zoom=max(1,E.zoom-1)
+		elseif t=="Zoom+" then E.zoom=min(4,E.zoom+1)
 		elseif t then E.tool,E.paste=t,nil end
 	elseif my>=h-BOTTOM then
 		if my>=h-BOTTOM+35 and my<h-BOTTOM+55 then
@@ -673,7 +665,7 @@ function E.wheel(y)
 	if I.c and I.contains(mx,my) then return I.wheel(y) end
 	if Pick.wheel(y) then return end
 	if my>=love.graphics.getHeight()-BOTTOM then return
-	elseif love.keyboard.isDown("lctrl") then E.zoom=max(1,min(8,E.zoom+y)); if E.world then L.zoom=E.zoom; E.dirty=true end
+	elseif love.keyboard.isDown("lctrl") then E.zoom=max(1,min(4,E.zoom+y))
 	else E.camx=max(-64,E.camx-y*48) end
 end
 function E.jump(o)
@@ -771,13 +763,13 @@ function E.key(k)
 	elseif ctrl and O.matches("editor_paste",k) then if E.clip then E.paste=true end
 	elseif ctrl and O.matches("editor_copy",k) then E.tool="Copy"
 	elseif tool then E.tool,E.paste=tool,nil
-	elseif O.matches("editor_grid",k) then E.gsize=cycle({32,16,8,4,2},E.gsize,1); if E.world then snap(); L.grid=E.gsize end
-	elseif O.matches("editor_minimap",k) then E.map=not E.map; if E.world then L.show_minimap=E.map and 1 or 0; E.dirty=true end
+	elseif O.matches("editor_grid",k) then E.gsize=cycle({32,16,8,4,2},E.gsize,1)
+	elseif O.matches("editor_minimap",k) then E.map=not E.map
 	elseif O.matches("editor_effects",k) then E.fx=not E.fx
 	elseif O.matches("editor_foreground",k) then E.front=not E.front
 	elseif O.matches("editor_inspect",k) then E.inspect()
 	elseif O.matches("editor_help",k) then E.help=not E.help
-	elseif O.matches("editor_test_here",k) and not E.world then
+	elseif O.matches("editor_test_here",k) then
 		E.save()
 		local x,y=snapped()
 		return "testhere",{i=E.sec,x=floor(x),y=floor(y)}
@@ -803,10 +795,10 @@ function E.key(k)
 		end)
 	elseif O.matches("editor_prev_level",k) or O.matches("editor_next_level",k) then
 		E.save()
-		E.open(cycle(files(data().dir()),E.name,O.matches("editor_prev_level",k) and -1 or 1))
+		E.open(cycle(files(V.dir()),E.name,O.matches("editor_prev_level",k) and -1 or 1))
 	elseif O.matches("editor_path",k) then
 		ask("Path name for new nodes",E.path or "track1",function(v) E.path=v end)
-	elseif O.matches("editor_start_point",k) and not E.world then
+	elseif O.matches("editor_start_point",k) then
 		snap()
 		for _,sec in ipairs(L.sections) do
 			for i=#sec.ents,1,-1 do
@@ -864,10 +856,8 @@ function E.draw()
 	local sw,sh=S.width*16,S.height*16
 	g.setColor(1,1,1,0.12)
 	local step=max(E.gsize,8/E.zoom)
-	if not E.world or tonumber(L.show_grid or 1)~=0 then
-		for x=0,sw,step do g.line(x,0,x,sh) end
-		for y=0,sh,step do g.line(0,y,sw,y) end
-	end
+	for x=0,sw,step do g.line(x,0,x,sh) end
+	for y=0,sh,step do g.line(0,y,sw,y) end
 	g.setColor(1,1,1)
 	for _,line in ipairs(S.slopeLines or {}) do
 		local selected=line==E.selLine
@@ -1012,14 +1002,14 @@ function E.draw()
 	local bw=floor(toolbarW/#BAR)
 	for i,t in ipairs(BAR) do
 		local compact={Paint="P",Erase="Er",Box="Bx",Fill="F",Select="Sel",Copy="Cp",Line="Ln",Undo="U",Redo="R",Save="Sv",Test="T",Levels="Menu",Level="Lvl",Grid="G",["Zoom-"]="-",["Zoom+"]="+",Fg="Fg",FX="Fx",Help="?",Tileset="Ts",Assets="As",Reload="Rl"}
-		local label=t=="Level" and (E.world and "World" or "Lvl") or t=="Grid" and "G "..E.gsize or t=="Levels" and "Menu" or t=="Tileset" and "Tiles" or t=="Assets" and "Data" or t=="Reload" and "Rld" or t
+		local label=t=="Grid" and "G "..E.gsize or t=="Levels" and "Menu" or t=="Tileset" and "Tiles" or t=="Assets" and "Data" or t=="Reload" and "Rld" or t
 		if bw<48 then label=compact[t] or label end
 		button(label,(i-1)*bw,5,bw,E.tool==t or (t=="FX" and E.fx) or (t=="Fg" and E.front))
 	end
 	button("Entity Report",w-116,5,116,EditorWindows.report.open)
 
 	g.setColor(0.09,0.09,0.13); g.rectangle("fill",0,h-BOTTOM,w-W,BOTTOM)
-	g.setColor(1,1,1); g.print(E.tool=="Line" and "Line tool: create floor / roof / wall collision · Shift locks X or Y axis · select to edit in floating window" or (E.world and "World map · nodes link levels via the World Node inspector · floating palettes" or "Floating palettes and settings · Entity Report lists every placed entity"),10,h-BOTTOM+8)
+	g.setColor(1,1,1); g.print(E.tool=="Line" and "Line tool: create floor / roof / wall collision · Shift locks X or Y axis · select to edit in floating window" or "Floating palettes and settings · Entity Report lists every placed entity",10,h-BOTTOM+8)
 	button("Tiles Palette",8,h-BOTTOM+34,130,Pick.isOpen("Tiles"))
 	button("Objects Palette",146,h-BOTTOM+34,138,Pick.isOpen("NPCs"))
 	local function currentPreview(kind,id,xp)

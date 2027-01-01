@@ -19,7 +19,7 @@ coin_speed=48
 coin_pop=130
 range=112
 category=enemies
-props=speed,jump,hop_every,reveal_range,hit_coins,coin_speed,coin_pop,range,hp,damage,on_killed,on_touched,on_start,spawn_on_death,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
+props=speed,jump,hop_every,reveal_range,hit_coins,coin_speed,coin_pop,range,hp,damage,on_killed,on_touched,on_start,spawn_on_death
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
 sound_stomp=stomp

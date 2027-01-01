@@ -11,7 +11,8 @@ bg=hills
 width=150
 height=24
 autoscroll=0
-autoscroll_y=0
+autoscroll=0
+y=nil
 free=0
 t 71 13 meadow:coin
 t 72 13 meadow:coin
@@ -391,16 +392,16 @@ n 102 18 coin
 n 104 18 pepper 
 n 106 18 coin 
 n 113 18 heart 
-n 30 19 trigger_warp tw=1;target=bonus;name=bomusto
-n 34 21 trigger_warp key=none;target=none;name=back
+n 30 19 trigger_warp tw=1;name=bomusto;target=bonus
+n 34 21 trigger_warp name=back;key=none;target=none
 n 54 20 path_node path=lift
 n 58 20 path_node path=lift
 n 54 20 platform speed=30;path=lift
 n 82 17 path_node path=ring
 n 86 15 path_node path=ring
 n 90 17 path_node path=ring
-n 83 17 coin loop=1;speed=50;path=ring
-n 86 18 coin loop=1;speed=35;path=ring
+n 83 17 coin speed=50;loop=1;path=ring
+n 86 18 coin speed=35;loop=1;path=ring
 n 55 22 trigger_swim tw=2;th=2
 n 88 22 trigger_swim tw=3;th=2
 [section]
@@ -409,7 +410,8 @@ bg=cavern
 width=32
 height=15
 autoscroll=0
-autoscroll_y=0
+autoscroll=0
+y=nil
 free=0
 t 8 9 cave:ledge
 t 9 9 cave:ledge
@@ -499,8 +501,8 @@ t 28 14 cave:ground
 t 29 14 cave:ground
 t 30 14 cave:ground
 t 31 14 cave:ground
-n 2 11 trigger_warp key=none;target=none;name=bonus
-n 28 12 trigger_warp target=back;key=none
+n 2 11 trigger_warp name=bonus;key=none;target=none
+n 28 12 trigger_warp key=none;target=back
 n 9 8 coin 
 n 10 8 coin 
 n 11 8 coin 

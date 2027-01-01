@@ -17,7 +17,7 @@ length=22
 shoot=0
 options_dir=up,down,left,right
 options_shoot=0,1
-props=dir,shoot,rise,stay,hide,range,length,offset,damage,on_killed,on_touched,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
+props=dir,shoot,rise,stay,hide,range,length,offset,damage,on_killed,on_touched
 category=enemies
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---

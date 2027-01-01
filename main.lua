@@ -6,18 +6,18 @@ function love.load()
 	O=require("src.options")
 	O.load()
 end
-local function browse(select,kind) G.state="browse"; R.setZone(nil); B.open(kind or "level",select) end
+local function browse(select) G.state="browse"; R.setZone(nil); B.open(select) end
 local function title() G.state="title"; R.setZone(nil); R.song(nil) end
 -- handles what the editor and the browser ask for
-local function act(what,arg,kind)
+local function act(what,arg)
 	if what=="edit" then
 	G.stopAmbientSounds()
-	E.open(arg,kind)
+	E.open(arg)
 	G.state="edit"
 	elseif what=="title" then title()
-	elseif what=="browse" then browse(E.name,E.world and "world" or "level")
-	elseif what=="test" then if E.world then G.state="browse"; B.open("world",E.name) else G.begin(E.name,true) end
-	elseif what=="testhere" and not E.world then
+	elseif what=="browse" then browse(E.name)
+	elseif what=="test" then G.begin(E.name,true)
+	elseif what=="testhere" then
 		G.startAt=arg
 		G.begin(E.name,true)
 		G.startAt=nil
@@ -27,7 +27,7 @@ local acc=0
 function love.update(dt)
 	R.updateMusic()
 	if G.state=="edit" then
-		if not E.loaded() then return browse(nil,E.world and "world" or "level") end
+		if not E.loaded() then return browse() end
 		if R.current then R.song(nil) end
 		R.setZone(nil)
 				G.stopAmbientSounds()
@@ -56,7 +56,7 @@ function love.keypressed(k)
 			act(E.key(k))
 		end
 	elseif O.matches("global_editor",k) then
-		if G.test then G.state="edit" else browse(G.name,"level") end
+		if G.test then G.state="edit" else browse(G.name) end
 	elseif O.matches("global_back",k) then
 		if G.state=="title" then love.event.quit()
 		elseif G.test then G.state="edit"

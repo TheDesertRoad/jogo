@@ -14,7 +14,7 @@ category=bosses
 stacked=1
 stack_sprites=stone_totem,stone_totem,stone_totem,wrapped_totem
 angry_stack_sprites=stone_totem,stone_totem,stone_totem,wrapped_totem
-props=speed,hp,size,stack_sprites,angry_stack_sprites,damage,on_killed,on_touched,on_start,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
+props=speed,hp,size,stack_sprites,angry_stack_sprites,damage,on_killed,on_touched,on_start
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
 sound_stomp=stomp

@@ -9,7 +9,7 @@ score=200
 damage=1
 stack_sprites=wrapped_totem,stone_totem
 angry_stack_sprites=stone_totem,wrapped_totem
-props=hp,speed,stack_sprites,angry_stack_sprites,on_killed,on_touched,on_start,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
+props=hp,speed,stack_sprites,angry_stack_sprites,on_killed,on_touched,on_start
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
 sound_stomp=stomp

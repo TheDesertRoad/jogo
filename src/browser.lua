@@ -1,20 +1,15 @@
 -- level list shown before editing
 local R,V,O=require("src.res"),require("src.level"),require("src.options")
-local World=require("src.world")
 local B={sel=1,top=0,msg=""}
-local function data() return B.kind=="world" and World or V end
 local ROW=26
 local BUTTONS={{"Edit","return"},{"New","n"},{"Duplicate","d"},{"Rename","r"},{"Delete","delete"},{"Title","escape"}}
 local function info()
 	local n=B.list[B.sel]
-	B.level=n and data().load(n) or nil
+	B.level=n and V.load(n) or nil
 	B.confirm=nil
 end
-function B.open(kind,select)
-	if type(kind)=="string" and kind~="world" and kind~="level" then select=kind; kind=nil end
-	B.kind=kind or B.kind or "level"
-	local D=data()
-	B.list=D.list()
+function B.open(select)
+	B.list=V.list()
 	B.input,B.msg=nil,""
 	for i,n in ipairs(B.list) do if n==select then B.sel=i end end
 	B.sel=math.max(1,math.min(B.sel,#B.list))
@@ -24,12 +19,12 @@ end
 local function ask(label,text,done) B.input={label=label,text=text,done=done}; B.skip=true end
 local function valid(n)
 	if not n:match("^[%w_%- ]+$") then B.msg="Use letters, numbers, space, - or _"
-	elseif data().exists(n) then B.msg=n.." already exists"
+	elseif V.exists(n) then B.msg=n.." already exists"
 	else return true end
 end
 local function free()
 	local i=1
-	while data().exists(tostring(i)) do i=i+1 end
+	while V.exists(tostring(i)) do i=i+1 end
 	return tostring(i)
 end
 -- returns "edit",name or "title"
@@ -49,33 +44,27 @@ function B.key(k)
 		B.sel=(B.sel-1+d)%math.max(1,#B.list)+1
 		info()
 	elseif O.matches("browser_select",k) and n then
-		return "edit",n,B.kind
+		return "edit",n
 	elseif O.matches("browser_back",k) then
 		return "title"
-	elseif k=="tab" then
-		B.open(B.kind=="world" and "level" or "world")
 	elseif O.matches("browser_new",k) then
-		ask("Create type: level or world",B.kind,function(kind)
-			kind=tostring(kind):lower():match("world") and "world" or "level"
-			B.kind=kind
-			ask("New "..kind.." file name",free(),function(v)
-				if valid(v) then local L=data().parse(""); L.name=v; if kind=="world" then L.width=80; L.height=45; L.kind="world" end; data().save(L,v); B.open(kind,v) end
-			end)
+		ask("New level file name",free(),function(v)
+			if valid(v) then local L=V.parse(""); L.name=v; V.save(L,v); B.open(v) end
 		end)
 	elseif O.matches("browser_duplicate",k) and n then
 		ask("Copy "..n.." as",free(),function(v)
-			if valid(v) then data().save(data().load(n),v); B.open(B.kind,v) end
+			if valid(v) then V.save(V.load(n),v); B.open(v) end
 		end)
 	elseif O.matches("browser_rename",k) and n then
 		ask("Rename "..n.." to",n,function(v)
-			if v~=n and valid(v) then data().save(data().load(n),v); data().delete(n); B.open(B.kind,v) end
+			if v~=n and valid(v) then V.save(V.load(n),v); V.delete(n); B.open(v) end
 		end)
 	elseif O.matches("browser_delete",k) and n then
 		if B.confirm~=n then
 			B.confirm=n
 			B.msg="Press Delete again to remove "..n
-		elseif data().delete(n) then
-			B.open(B.kind)
+		elseif V.delete(n) then
+			B.open()
 		else
 			B.msg="This file is packed inside the game and cannot be deleted"
 		end
@@ -110,7 +99,7 @@ end
 		local i=math.floor((y-40)/ROW)+1+B.top
 		if not B.list[i] then return end
 		-- second click on the selected level opens it
-		if i==B.sel and love.timer.getTime()-(B.clicked or 0)<0.4 then return "edit",B.list[i],B.kind end
+		if i==B.sel and love.timer.getTime()-(B.clicked or 0)<0.4 then return "edit",B.list[i] end
 		B.clicked=love.timer.getTime()
 		B.sel=i; info()
 	end
@@ -142,13 +131,13 @@ function B.draw()
 	local g=love.graphics
 	local w,h=g.getDimensions()
 	g.clear(0.09,0.09,0.13)
-	g.setColor(1,1,1); g.print((B.kind=="world" and "WORLD BROWSER" or "LEVEL BROWSER").."   (Tab switch category · arrows · Enter edit · N new · D copy · R rename · Del · Esc)",12,12)
+	g.setColor(1,1,1); g.print("LEVEL BROWSER   (arrows, Enter edit, N new, D copy, R rename, Del, Esc)",12,12)
 	local n=visible()
 	if B.sel<=B.top then B.top=B.sel-1 elseif B.sel>B.top+n and B.input==nil then B.top=B.sel-n end
 	for i=B.top+1,math.min(#B.list,B.top+n) do
 		local y=40+(i-B.top-1)*ROW
 		if i==B.sel then g.setColor(0.85,0.6,0.15); g.rectangle("fill",8,y,214,ROW-2) end
-		g.setColor(1,1,1); g.print(B.list[i]..(B.kind=="world" and ".world.txt" or ".txt"),16,y+5)
+		g.setColor(1,1,1); g.print(B.list[i]..".txt",16,y+5)
 	end
 	local L=B.level
 	if L then
@@ -160,7 +149,7 @@ function B.draw()
 			g.setColor(1,1,1); g.print(("Section %d  %dx%d  %s"):format(i,S.width,S.height,tostring(S.music)),240,y)
 			y=y+18+preview(S,240,y+18,w-256,math.min(110,h-y-70))+10
 		end
-	else g.print(B.kind=="world" and "No worlds yet. Press N to create one." or "No levels yet. Press N to create one.",240,44) end
+	else g.print("No levels yet. Press N.",240,44) end
 	g.setColor(1,0.8,0.3); g.print(B.msg,12,h-60)
 	local bw=w/#BUTTONS
 	for i,t in ipairs(BUTTONS) do

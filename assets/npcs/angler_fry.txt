@@ -10,7 +10,7 @@ score=200
 damage=1
 stomp=hurt
 category=enemies
-props=speed,damage,on_killed,on_touched,on_start,freeze_resistance,freeze_duration,freeze_refresh,freeze_multi,freeze_thaw_grace,freeze_shake,freeze_shake_time,freeze_float_speed
+props=speed,damage,on_killed,on_touched,on_start
 
 ; --- editable sounds, particles and behaviour (lines starting with ; show the default) ---
 sound_stomp=stomp
